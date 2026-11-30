@@ -42,6 +42,19 @@ Merge the workflow to the default branch, then add the label `ndv-review` to a P
 
 Templates: [GitHub workflow](templates/ndv-pr-review.yml) · [local pre-push hook](templates/pre-push). Full setup and options: [Local](#local) and [GitHub Actions](#github-actions) below.
 
+### What a review looks like
+
+One PR comment, opening with a verdict and a fix order, then each finding with its file, line, a concrete fix and the agents that found and verified it. Problems that were already on the base branch go in a collapsed block. This is the top of a real review of a one-line rate limiter change:
+
+> **Verdict: merge after fixes (0 Critical, 2 Warning, 1 Suggestion).** Risk: low. On the normal path the change does what its title says: a caller holding part of a token is now served. [...] The two warnings are a missing test and a Retry-After value that no longer matches the new admit rule.
+>
+> **Fix order**
+> 1. Add a test that refills less than one token and expects 200 (Warning 1).
+> 2. Make the wait formula match the admit rule (Warning 2).
+> 3. Update the bucket comment (Suggestion).
+
+The PR then got the label `ndv-review:fixes-needed`. Full comment, with findings, base problems and run details: [example review](assets/example-review.md).
+
 ## Context / Problem
 
 A pull request review gets better signal for the same cost when the reviewers are chosen by what the change does to the system. A frontend change that extends a form needs accessibility and design eyes. A backend change that adds an endpoint needs security, architecture and tests. This plugin classifies each touched primitive by layer (frontend, backend, data, spec, infra, build, docs, test) and op (composes, extends, adds, removes), hands that map to ndv-flow, which picks reviewers from the ndv fleet, then verifies the findings and has ndv-explain write one summary a reader can act on.
