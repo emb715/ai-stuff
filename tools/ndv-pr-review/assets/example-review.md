@@ -8,7 +8,7 @@ The comment below has the findings, fixes and evidence of that run, laid out in 
 
 ## ndv review: Merge after fixes
 
-![verdict: merge after fixes](https://img.shields.io/badge/verdict-merge%20after%20fixes-d4a017) ![risk: low](https://img.shields.io/badge/risk-low-2f6f5e) ![critical: 0](https://img.shields.io/badge/critical-0-lightgrey) ![warning: 2](https://img.shields.io/badge/warning-2-d4a017) ![suggestion: 1](https://img.shields.io/badge/suggestion-1-0969da) ![tests: passed](https://img.shields.io/badge/tests-passed-2f6f5e)
+![verdict: merge after fixes](https://img.shields.io/badge/verdict-merge%20after%20fixes-d4a017?style=for-the-badge) ![risk: low](https://img.shields.io/badge/risk-low-2f6f5e?style=for-the-badge) ![critical: 0](https://img.shields.io/badge/critical-0-lightgrey?style=for-the-badge) ![warning: 2](https://img.shields.io/badge/warning-2-d4a017?style=for-the-badge) ![suggestion: 1](https://img.shields.io/badge/suggestion-1-0969da?style=for-the-badge) ![tests: passed](https://img.shields.io/badge/tests-passed-2f6f5e?style=for-the-badge)
 
 The change does what its title says: a caller holding part of a token is now served. Sustained rate and burst are unchanged from base, and the overshoot is at most one request per window.
 

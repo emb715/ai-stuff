@@ -67,7 +67,7 @@ Handoffs, Deferred and Incomplete, as Flow reported them, one bullet each.
 <sub>ndv-pr-review 0.11.0</sub>
 ````
 
-Badges: one line of static shields.io images, separated by spaces, in this order. Each is `![<label>: <message>](https://img.shields.io/badge/<label>-<message>-<color>)`, with spaces in the URL written as `%20` and a literal `-` as `--`.
+Badges: one line of static shields.io images, separated by spaces, in this order. Each is `![<label>: <message>](https://img.shields.io/badge/<label>-<message>-<color>?style=for-the-badge)`, with spaces in the URL written as `%20` and a literal `-` as `--`.
 
 | Badge | Message | Color |
 |---|---|---|
@@ -78,7 +78,7 @@ Badges: one line of static shields.io images, separated by spaces, in this order
 | `suggestion` | the count | `0969da` when above 0, else `lightgrey` |
 | `tests` | `passed`, `<n> failing` or `not run` | `2f6f5e`, `b3261e`, `lightgrey` |
 
-Example: `![verdict: merge after fixes](https://img.shields.io/badge/verdict-merge%20after%20fixes-d4a017)`. Without `--post`, in a terminal, print the same values as one plain line instead: `Merge after fixes · risk low · 0 Critical, 2 Warning, 1 Suggestion · tests passed`.
+Example: `![verdict: merge after fixes](https://img.shields.io/badge/verdict-merge%20after%20fixes-d4a017?style=for-the-badge)`. Without `--post`, in a terminal, print the same values as one plain line instead: `Merge after fixes · risk low · 0 Critical, 2 Warning, 1 Suggestion · tests passed`.
 
 Rules:
 

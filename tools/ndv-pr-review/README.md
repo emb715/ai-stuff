@@ -46,7 +46,7 @@ Templates: [GitHub workflow](templates/ndv-pr-review.yml) · [local pre-push hoo
 
 One PR comment with a badge line, a fix order, and one short block per finding: where it is, who found and verified it, the problem and the fix. Suggestions, problems already on the base branch and run details are collapsed. The top of a review of a one-line rate limiter change:
 
-> ![verdict: merge after fixes](https://img.shields.io/badge/verdict-merge%20after%20fixes-d4a017) ![risk: low](https://img.shields.io/badge/risk-low-2f6f5e) ![critical: 0](https://img.shields.io/badge/critical-0-lightgrey) ![warning: 2](https://img.shields.io/badge/warning-2-d4a017) ![suggestion: 1](https://img.shields.io/badge/suggestion-1-0969da) ![tests: passed](https://img.shields.io/badge/tests-passed-2f6f5e)
+> ![verdict: merge after fixes](https://img.shields.io/badge/verdict-merge%20after%20fixes-d4a017?style=for-the-badge) ![risk: low](https://img.shields.io/badge/risk-low-2f6f5e?style=for-the-badge) ![critical: 0](https://img.shields.io/badge/critical-0-lightgrey?style=for-the-badge) ![warning: 2](https://img.shields.io/badge/warning-2-d4a017?style=for-the-badge) ![suggestion: 1](https://img.shields.io/badge/suggestion-1-0969da?style=for-the-badge) ![tests: passed](https://img.shields.io/badge/tests-passed-2f6f5e?style=for-the-badge)
 >
 > The change does what its title says: a caller holding part of a token is now served. Sustained rate and burst are unchanged from base.
 >
