@@ -263,6 +263,27 @@ v0.8 adds one `ndv-review` agent that checks every Warning together, next to the
 - **The judge's picks did not move:** v0.8 is even with v0.7, so the cleaner output is not yet buying wins on these PRs. It matters more when the review is posted on a PR, where a false alarm costs the author's trust.
 - **Cost:** 2.7 to 7.1 USD per review, 3.8 on average, against 3.2 for v0.7.
 
+#### 0.11.0 vs the official `code-review` plugin, 2026-11-30
+
+The official `code-review` plugin (1.0.1) was left out of earlier rounds because it reads a GitHub PR. This round gave both tools the same PR: six past merged PRs from one repository, checked out locally with the base and head as they were, and a stand-in `gh` that served the PR's title, description and diff, reported it as open, and refused every write. A hook blocked network calls, so neither tool could post. `code-review` ran without `--comment`; ndv-pr-review 0.11.0 ran without `--post`. Same main model and tool allowlist for both. The judge was the same blind pairwise one as before, run in both orders.
+
+The PRs: a hook that removes a footer a GitHub server adds (6 files), a hook that cleans API request bodies (11 files), a site link checker (6 files), a commit-signing hook and guide (8 files), the first version of a text-cleaning hook (9 files), and a commit-message CI check with a local hook (6 files).
+
+| | ndv-pr-review 0.11.0 | `code-review` 1.0.1 |
+|---|---|---|
+| Judge's picks | 12 of 12 | 0 of 12 |
+| Real problems found per review (judge) | 6.7 | 0.5 |
+| False alarms per review (judge) | 0.42 | 0 |
+| Reviews with no findings | 0 of 6 | 3 of 6 |
+| Cost per review | 2.5 to 3.2 USD (2.8 average) | 0.6 to 1.3 USD (0.9 average) |
+| Time per review | 6 to 8 minutes | 1 to 2.5 minutes |
+
+- **`code-review` is precise but finds little.** It is built to report only bugs it is sure of. Its three findings were all real, and one, on the body-cleaning hook, was the most important problem in that PR (ndv-pr-review found it too). On three PRs it said "no issues" where ndv-pr-review found real problems the judge confirmed, such as a PR title prefix that skips the commit-message check, and a PR number taken from the wrong part of a response.
+- **ndv-pr-review won every comparison, in both orders.** The judge cited more real problems introduced by the change, reproduced by running the code, with concrete fixes. Its 5 false alarms in 12 judgments came from two PRs.
+- **The judge's picks favour coverage.** On the link checker, the judge called `code-review`'s "no issues" defensible for the merge decision but still preferred the review that listed real, minor problems. A reader who wants only blockers may value `code-review`'s short output more than these picks show.
+- **Cost:** about three times `code-review`, and about four times as long.
+- **Caveats:** six PRs from one repository, all tooling code (hooks, a CI check, a site build script), one judge model. Three PRs were about network commands, so the network guard denied some of ndv-pr-review's probes (15 in two reviews); it reworded them and kept going. `code-review` ran no code and hit none. The repository has no CLAUDE.md, so `code-review`'s two rule-compliance agents had nothing to check.
+
 ## Failure Modes / Boundaries
 
 - **Subagents cannot dispatch subagents.** Flow runs as a skill in the main session, never as a subagent.
