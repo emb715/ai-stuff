@@ -42,6 +42,21 @@ Merge the workflow to the default branch, then add the label `ndv-review` to a P
 
 Templates: [GitHub workflow](templates/ndv-pr-review.yml) · [local pre-push hook](templates/pre-push). Full setup and options: [Local](#local) and [GitHub Actions](#github-actions) below.
 
+### What a review looks like
+
+One PR comment with a badge line, a fix order, and one short block per finding: where it is, who found and verified it, the problem and the fix. Suggestions, problems already on the base branch and run details are collapsed. The top of a review of a one-line rate limiter change:
+
+> ![verdict: merge after fixes](https://img.shields.io/badge/verdict-merge%20after%20fixes-d4a017?style=for-the-badge) ![risk: low](https://img.shields.io/badge/risk-low-2f6f5e?style=for-the-badge) ![critical: 0](https://img.shields.io/badge/critical-0-lightgrey?style=for-the-badge) ![warning: 2](https://img.shields.io/badge/warning-2-d4a017?style=for-the-badge) ![suggestion: 1](https://img.shields.io/badge/suggestion-1-0969da?style=for-the-badge) ![tests: passed](https://img.shields.io/badge/tests-passed-2f6f5e?style=for-the-badge)
+>
+> The change does what its title says: a caller holding part of a token is now served. Sustained rate and burst are unchanged from base.
+>
+> | # | Severity | Where | Fix |
+> |---|---|---|---|
+> | 1 | Warning | `internal/api/limits_test.go:32` | Add a test that refills less than one token and expects 200 |
+> | 2 | Warning | `internal/api/limits.go:67` | Make the wait formula match the admit rule |
+
+The PR then got the label `ndv-review:fixes-needed`. The full comment, with each finding, the base problems and the run details: [example review](assets/example-review.md).
+
 ## Context / Problem
 
 A pull request review gets better signal for the same cost when the reviewers are chosen by what the change does to the system. A frontend change that extends a form needs accessibility and design eyes. A backend change that adds an endpoint needs security, architecture and tests. This plugin classifies each touched primitive by layer (frontend, backend, data, spec, infra, build, docs, test) and op (composes, extends, adds, removes), hands that map to ndv-flow, which picks reviewers from the ndv fleet, then verifies the findings and has ndv-explain write one summary a reader can act on.

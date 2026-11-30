@@ -149,10 +149,13 @@ Reader: <the PR author and reviewers on GitHub | the developer in this session>.
 Keep every finding, its severity, its file:line, its primitive and its fix. Keep the fix order.
 You may reword, and add one sentence per primitive on why its layer and op matter.
 Do not drop, merge, soften or add findings, and do not add process notes.
-Keep the markers and the Run details block unchanged.
+Keep the layout exactly: the badge line, the Fix order table, one #### heading per finding
+with its location line and its Problem and Fix bullets, and the collapsed blocks.
+Reword only inside those parts; never join them into paragraphs. No emoji.
+Keep the markers, the badge line and the Run details block unchanged.
 ```
 
-Check the result: the count of Critical, Warning and Suggestion lines must equal the input's. If they differ, use the Step 8 summary unchanged and add `explain pass skipped: counts changed` to Deferred.
+Check the result: the count of Critical, Warning and Suggestion findings must equal the input's, and the badge line, the Fix order table and one `####` heading per Critical and Warning must still be there. If either check fails, use the Step 8 summary unchanged and add `explain pass skipped: counts or layout changed` to Deferred.
 
 ## Step 10: Deliver
 
