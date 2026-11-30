@@ -18,6 +18,30 @@ owner: "@emb715"
 
 # ndv PR Review
 
+## Quick start
+
+**In Claude Code**, to review a PR from your terminal:
+
+```
+/plugin marketplace add emb715/ai-stuff
+/plugin install ndv-pr-review@ai-stuff
+/ndv-pr-review 123
+```
+
+**On GitHub**, to review a PR when someone adds the `ndv-review` label. Run this from the root of the repository you want reviewed:
+
+```
+mkdir -p .github/workflows
+curl -fsSL https://raw.githubusercontent.com/emb715/ai-stuff/main/tools/ndv-pr-review/templates/ndv-pr-review.yml \
+  -o .github/workflows/ndv-pr-review.yml
+claude setup-token                      # prints a token
+gh secret set CLAUDE_CODE_OAUTH_TOKEN   # paste it on one line
+```
+
+Merge the workflow to the default branch, then add the label `ndv-review` to a PR. On self-hosted runners, set the repository variable `NDV_REVIEW_RUNS_ON` to your runner label (`gh variable set NDV_REVIEW_RUNS_ON --body self-hosted`).
+
+Templates: [GitHub workflow](templates/ndv-pr-review.yml) · [local pre-push hook](templates/pre-push). Full setup and options: [Local](#local) and [GitHub Actions](#github-actions) below.
+
 ## Context / Problem
 
 A pull request review gets better signal for the same cost when the reviewers are chosen by what the change does to the system. A frontend change that extends a form needs accessibility and design eyes. A backend change that adds an endpoint needs security, architecture and tests. This plugin classifies each touched primitive by layer (frontend, backend, data, spec, infra, build, docs, test) and op (composes, extends, adds, removes), hands that map to ndv-flow, which picks reviewers from the ndv fleet, then verifies the findings and has ndv-explain write one summary a reader can act on.
@@ -39,13 +63,13 @@ The plugin owns no agents. It uses whatever fleet is installed, and installs the
 | Part | File |
 |---|---|
 | Manifest | `.claude-plugin/plugin.json` |
-| The review (10 steps) | `skills/ndv-pr-review/SKILL.md` |
-| Layer, op and routing matrix | `skills/ndv-pr-review/references/classify.md` |
-| Summary format | `skills/ndv-pr-review/references/summary-format.md` |
-| Fleet check (on PATH while the plugin is on) | `bin/ndv-fleet-check` |
+| The review (10 steps) | [`skills/ndv-pr-review/SKILL.md`](skills/ndv-pr-review/SKILL.md) |
+| Layer, op and routing matrix | [`skills/ndv-pr-review/references/classify.md`](skills/ndv-pr-review/references/classify.md) |
+| Summary format | [`skills/ndv-pr-review/references/summary-format.md`](skills/ndv-pr-review/references/summary-format.md) |
+| Fleet check (on PATH while the plugin is on) | [`bin/ndv-fleet-check`](bin/ndv-fleet-check) |
 | Copy of the vault's change-impact skill | `skills/change-impact-diagram/`, kept in sync by `sync-skills.sh` |
-| GitHub workflow | `templates/ndv-pr-review.yml` |
-| Local pre-push hook | `templates/pre-push` |
+| GitHub workflow | [`templates/ndv-pr-review.yml`](templates/ndv-pr-review.yml) |
+| Local pre-push hook | [`templates/pre-push`](templates/pre-push) |
 
 Installed plugins cannot read files outside their own folder and do not follow a symlink that leaves it. So the plugin carries a copy of `skills/change-impact-diagram/` (`SKILL.md` and `scripts/` only). Run `./sync-skills.sh` after changing the vault skill, and `./sync-skills.sh --check` to confirm they match.
 
@@ -63,16 +87,16 @@ Installed plugins cannot read files outside their own folder and do not follow a
 
 While testing a local copy: `claude --plugin-dir tools/ndv-pr-review`.
 
-Headless (any CI, hooks): `claude -p "/ndv-pr-review --staged"`. See `templates/pre-push`.
+Headless (any CI, hooks): `claude -p "/ndv-pr-review --staged"`. See [`templates/pre-push`](templates/pre-push).
 
 The fleet must be installed for Claude Code. If it is missing, the review runs `npx -y neurodiveragents@latest install claude --global --all`, which writes to your home config, not to the repository.
 
 ### GitHub Actions
 
-1. Copy `templates/ndv-pr-review.yml` to `.github/workflows/` in the reviewed repo and merge it to the default branch. `claude-code-action` skips a run whose workflow file differs from the default branch's copy.
+1. Copy [`templates/ndv-pr-review.yml`](templates/ndv-pr-review.yml) to `.github/workflows/` in the reviewed repo and merge it to the default branch. `claude-code-action` skips a run whose workflow file differs from the default branch's copy.
 2. Run `claude setup-token` and save the token as the repository Actions secret `CLAUDE_CODE_OAUTH_TOKEN`, on one line. Reviews then bill the Claude subscription.
 3. Add the toolchain the repo's tests need (setup-go, setup-python, ...) and allow its test command in `claude_args`, so the review can compare base and head.
-4. On a self-hosted runner, make sure `unzip` is installed (the action needs it). The template fetches `gh` itself when it is missing.
+4. On a self-hosted runner, set the repository variable `NDV_REVIEW_RUNS_ON` to the runner's label (the job runs on `ubuntu-latest` when it is unset), and make sure `unzip` is installed (the action needs it). The template fetches `gh` itself when it is missing.
 
 To review a PR, add the label `ndv-review`. When the review is posted, the label is replaced by one result label:
 
