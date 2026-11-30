@@ -2,8 +2,6 @@
 
 A test PR changed a rate limiter's admit rule from `tokens >= 1` to `tokens > 0` (one line). The [GitHub workflow](../templates/ndv-pr-review.yml) reviewed it in about 6.6 minutes for 0.66 USD at list price, on the action's default model, and set the label `ndv-review:fixes-needed`.
 
-The comment below has the findings, fixes and evidence of that run, laid out in the 0.11.0 format ([summary-format.md](../skills/ndv-pr-review/references/summary-format.md)). The run itself used 0.10.0, whose explain pass joined everything into paragraphs. Only the PR number and repository-specific names were changed.
-
 ---
 
 ## ndv review: Merge after fixes
