@@ -34,7 +34,8 @@ jobs:
     # Only the trigger label starts a review. Forks get no secrets and no
     # write token, so skip them.
     if: github.event.label.name == 'ndv-review' && github.event.pull_request.head.repo.full_name == github.repository
-    runs-on: ubuntu-latest
+    # Self-hosted: set the repository variable NDV_REVIEW_RUNS_ON to the runner label.
+    runs-on: ${{ vars.NDV_REVIEW_RUNS_ON || 'ubuntu-latest' }}
     steps:
       - uses: actions/checkout@v5
         with:
