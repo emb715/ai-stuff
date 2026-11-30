@@ -18,6 +18,7 @@ Built from a design session on 2026-11-24. The goal was a PR review that uses th
 - **Flow, base-vs-head tests and explain are required (v0.9).** On the action's default model (Sonnet) they were skipped when optional. Run details lists each as `done` or `not run (<reason>)`.
 - **OAuth token for the Action.** Workload identity signs in, but it bills API credit, and promotional API credit does not cover Claude Code. The OAuth token bills the subscription.
 - **Label trigger (0.10.0).** The template reviews a PR only when the `ndv-review` label is added, so reviews are opt-in and cost nothing on PRs nobody asked about. The result is a label (`ndv-review:approved`, `:fixes-needed`, `:changes-requested`) so the state shows in the PR list. Adding the label is an explicit request, so label mode skips the already-reviewed-head gate. The concurrency group includes the label name, so adding another label does not cancel a running review.
+- **Structured comment (0.11.0).** The 0.10.0 explain pass joined each finding into one long paragraph with `|` separators. The format now has a shields.io badge line (verdict, risk, counts, tests, in the result label colors), a Fix order table, and one heading per finding with Problem and Fix bullets; explain must keep that layout or its text is dropped. No emoji. Untested in a live run yet.
 - **Promoted to `tools/` on 2026-11-27** after the first end-to-end Action review.
 
 ## Maintenance
