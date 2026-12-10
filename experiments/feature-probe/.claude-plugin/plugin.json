@@ -1,0 +1,11 @@
+{
+  "name": "feature-probe",
+  "version": "0.1.0",
+  "description": "Proves a feature works through a real run on a local or preview build: a user story across its acceptance criteria and NFRs, a UI/UX pass, a replayable evidence bundle, and an independent corroboration.",
+  "author": {
+    "name": "emb715"
+  },
+  "repository": "https://github.com/emb715/ai-stuff",
+  "license": "MIT",
+  "keywords": ["qa", "verification", "acceptance-criteria", "evidence", "playwright"]
+}

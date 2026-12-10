@@ -1,6 +1,8 @@
 {
   "name": "ai-stuff",
-  "owner": { "name": "emb715" },
+  "owner": {
+    "name": "emb715"
+  },
   "plugins": [
     {
       "name": "strip-attribution",
@@ -12,6 +14,12 @@
       "source": "./tools/ndv-pr-review",
       "description": "Pull request review by the ndv agent fleet, routed by change impact, with one summary comment.",
       "version": "0.11.0"
+    },
+    {
+      "name": "feature-probe",
+      "source": "./experiments/feature-probe",
+      "description": "Proves a feature on a real local or preview build: user story across ACs and NFRs, UI/UX pass, replayable evidence bundle, independent corroboration.",
+      "version": "0.1.0"
     }
   ]
 }
