@@ -1,0 +1,52 @@
+name: No Attribution
+
+# Reusable check for any repository: fails a PR whose body or commits carry AI attribution.
+# Call it from a workflow in that repository:
+#
+#   on:
+#     pull_request:
+#       types: [opened, edited, synchronize, reopened]
+#   jobs:
+#     no-attribution:
+#       uses: emb715/ai-stuff/.github/workflows/no-attribution.yml@main
+#       # with: { runs-on: my-runner-label }
+
+on:
+  workflow_call:
+    inputs:
+      runs-on:
+        description: Runner label
+        type: string
+        default: ubuntu-latest
+
+jobs:
+  no-attribution:
+    runs-on: ${{ inputs.runs-on }}
+    steps:
+      - name: Checkout the PR
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch the checker
+        run: curl -fsSL https://raw.githubusercontent.com/emb715/ai-stuff/main/scripts/commit_lint.py -o "$RUNNER_TEMP/commit_lint.py"
+
+      - name: Check PR body
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: printf '%s' "$PR_BODY" | python3 "$RUNNER_TEMP/commit_lint.py" --pr-body-file -
+
+      - name: Check commit messages for attribution
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 - "$RUNNER_TEMP/commit_lint.py" "$BASE_SHA..$HEAD_SHA" <<'PY'
+          import importlib.util, sys
+          spec = importlib.util.spec_from_file_location("commit_lint", sys.argv[1])
+          lint = importlib.util.module_from_spec(spec); spec.loader.exec_module(lint)
+          bad = [(sha, p) for sha, msg in lint.commits_in_range(sys.argv[2]) for p in lint.check_attribution(msg)]
+          for sha, p in bad:
+              print(f"FAIL {sha}: {p}")
+          sys.exit(1 if bad else 0)
+          PY
