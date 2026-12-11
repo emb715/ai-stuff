@@ -1,19 +1,13 @@
 {
-  "guide_title": "Lean Agentic Baseline",
+  "guide_title": "Lean Agentic Agile",
   "guide_version": "v3.2",
-  "guide_assessed_date": "2026-09-20",
-  "source_file": "lean-agentic-baseline.html",
-  "skill_revision": "2026-10-08.2",
-  "reviewed_guide": {
-    "repository": "https://github.com/emb715/lean-agile-agentic",
-    "revision": "23d61dbe16dd38d38169a0f0b472f5bbc0da0235",
-    "assessed_date": "2026-10-07",
-    "scope": "26-pillar inventory and goal-based assessment; templates retain their v3.2 origin"
-  },
-  "generated_at": "2026-10-08T17:34:09.528621+00:00",
+  "guide_source": "https://emb715.github.io/lean-agile-agentic/llms.txt",
+  "skill_revision": "2026-12-11.1",
+  "template_origin": "assets/templates come from guide v3.2; the live guide is the source for pillars, checks and current templates",
+  "generated_at": "2026-12-11T21:44:18.532905+00:00",
   "files": {
-    "README.md": "sha256:1642050939e859bb2202d341d35b00192a220085ba704772a6cec8b70e44b541",
-    "SKILL.md": "sha256:9ab79e7c0c2cbac98638bbe8e5803fdb8a2379c62e502bd7608464a3eb64a13a",
+    "README.md": "sha256:7025f9db6cfd4d95cb92a6cebc1c22ad6a6eaec29bf7987b2147ead635bd145e",
+    "SKILL.md": "sha256:28838587848be039762246c4ba7f97013b4937c739c93d0c98dea51c79e7e74b",
     "assets/templates/tier-0/AGENTS.md": "sha256:36a8b574779d8aeebbe085f626562f89395b8d51549431b8ebf5f9decb4007ed",
     "assets/templates/tier-0/PERMISSIONS.md": "sha256:d0d39a01f3cece33aeeef2e092bfd7af09bac4743f5b5c9aa93b65f62a1baeae",
     "assets/templates/tier-0/README.md": "sha256:a5a20fc99e0616c26a1ec8aaf0cb1ce20914c515ace7e37907514aeeecf97795",
@@ -56,13 +50,6 @@
     "assets/templates/tier-3/renovate.json": "sha256:6a77a37c759f4304ccc1b2fceefba37940666b16b171dc6756592e00478f923f",
     "assets/templates/tier-3/spec-issue-template.md": "sha256:0b3659fc095d6056ba0f3ecff0b1e84c8b6676c52a5078dc928be509743d5806",
     "evals/evals.json": "sha256:a1426417037f1d36eeecd5c39bbf0f9d17707a742384f603137cf047ebbe638d",
-    "references/README.md": "sha256:0dd19201883a2b9107adc45fb1114fe98ad7144e4898594f76cc2911e3a63fc2",
-    "references/assessment.md": "sha256:c344b9f465f2cc5e083607422c68c7dba9727fb43e4c3dd18a118ac729379b36",
-    "references/output-examples.md": "sha256:dae9d362352c0236aebad7a98c49b9658e5b1dc2d6bd6d8735286e5bec59d049",
-    "references/tier-0-groundwork.md": "sha256:77dce3de0e2ba6e254f362833cfd1a1a810d140d82cb7612480c86e37af9026e",
-    "references/tier-1-guardrails.md": "sha256:626777f64f8b7e8a335b0f0b56604788096b91cdae17ce2fffc1f8a3079347cd",
-    "references/tier-2-memory-context.md": "sha256:e4b3526cc541cd57da40c79e6d85737acaac1cfaac2ce66990b54f64fd7ae230",
-    "references/tier-3-scale.md": "sha256:f62f46d5f64ca0e5ad19c050569530418cb2a9c3b2a26bf948b003bc4ea2c655",
     "scripts/adopt.sh": "sha256:650c7083faab03d50fe0fc153c738ddbc0aa41d4a28e1f16524445d92f01c719",
     "scripts/check-pinned-versions.sh": "sha256:f110fffced9011fcfa80485b3e1efeb4b03f77a65493d38b3b94c26071e73eac",
     "scripts/checks/adr-drift.sh": "sha256:5402612eed3cca310ee09274211bf1fc0e1c57a037dddc6ef9b0bcc7fad31570",
@@ -72,9 +59,9 @@
     "scripts/checks/permissions-drift.sh": "sha256:9ac7c2f10533beb775b07050f73b48aaf6691d425219593e0845bd65189de876",
     "scripts/checks/steering-drift.sh": "sha256:2ed2ada3cc08b0f92278a79a330a12ae0afdb441b7eea1a7d128da32f354a2b3",
     "scripts/generate-version-manifest.sh": "sha256:2de77d58605cc63ce6de1c170b834095701ae45e789f9ee6d5a99b9fdff44a18",
-    "scripts/scorecard.py": "sha256:77f84dbc9cf0dbd3b4e3a575e12757e99f64b4b7487a3f2129b39fa4a2a59942",
+    "scripts/scorecard.py": "sha256:b0247af2a810489553ef46cb157fb0fc8ac5e44b1835ae36ec64ecfa0e70a130",
     "scripts/scorecard.sh": "sha256:0ae036e6ec219952c7da62c741a4214e8e3325d8837025a9e6063f3c5c70343f",
-    "scripts/tests/test_baseline.py": "sha256:d451a306f75385bf2b91e8200e9302f450afb65b6ad8bee97ff1bb9dc4a74138",
-    "scripts/versioning.py": "sha256:aa8a3fc3b29f641b95c171be0746b157fc100016b7836c8a44bc524faa8e17a2"
+    "scripts/tests/test_baseline.py": "sha256:eee243d02a7dc0d937078e343668b9ae8633e2f8bbc998c1797c44874d110041",
+    "scripts/versioning.py": "sha256:31bb4e374d8d3f4dea6edcfc43e3714ff6d4b6c2d14609f762747c6be3d85d9c"
   }
 }

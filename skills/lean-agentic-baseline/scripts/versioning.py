@@ -12,8 +12,8 @@ import tempfile
 
 SKILL = Path(__file__).resolve().parent.parent
 GUIDE_VERSION = "v3.2"
-SKILL_REVISION = "2026-10-08.2"
-REVIEWED_GUIDE_REVISION = "23d61dbe16dd38d38169a0f0b472f5bbc0da0235"
+SKILL_REVISION = "2026-12-11.1"
+GUIDE_SOURCE = "https://emb715.github.io/lean-agile-agentic/llms.txt"
 
 
 def sha(path):
@@ -142,36 +142,15 @@ def generate():
         [p for p in (SKILL / "assets/templates").rglob("*") if p.is_file()]
         + [p for p in (SKILL / "scripts").rglob("*") if p.is_file() and p.suffix in {".sh", ".py"}]
         + [SKILL / "SKILL.md", SKILL / "README.md"]
-        + list((SKILL / "references").glob("*.md"))
         + list((SKILL / "evals").rglob("*.json"))))
     files = {str(p.relative_to(SKILL)): sha(p) for p in paths}
-    key = f"{GUIDE_VERSION}-{SKILL_REVISION}"
-    snapshot = contained(SKILL, f"references/version-history/{key}.contents.json")
-    contents = {str(p.relative_to(SKILL)): p.read_text(encoding="utf-8") for p in paths}
-    if snapshot.exists() and load(snapshot) != contents:
-        raise ValueError("content snapshot already exists; bump SKILL_REVISION rather than overwriting history")
-    out = SKILL / "VERSION.json"
-    if out.exists():
-        old = version()
-        if old["files"] != files or old.get("skill_revision") != SKILL_REVISION or old["guide_version"] != GUIDE_VERSION:
-            key = old["guide_version"] + ("-" + old["skill_revision"] if old.get("skill_revision") else "")
-            archive = contained(SKILL, f"references/version-history/{key}.json")
-            if archive.exists() and load(archive) != old:
-                raise ValueError("history key already exists with different content; bump SKILL_REVISION")
-            if not archive.exists():
-                write_atomic(archive, old)
-    data = {"guide_title": "Lean Agentic Baseline", "guide_version": GUIDE_VERSION,
-            "guide_assessed_date": "2026-09-20", "source_file": "lean-agentic-baseline.html",
-            "skill_revision": SKILL_REVISION,
-            "reviewed_guide": {"repository": "https://github.com/emb715/lean-agile-agentic",
-                               "revision": REVIEWED_GUIDE_REVISION, "assessed_date": "2026-10-07",
-                               "scope": "26-pillar inventory and goal-based assessment; templates retain their v3.2 origin"},
+    # Git history holds earlier manifests and file contents; no in-tree snapshots.
+    data = {"guide_title": "Lean Agentic Agile", "guide_version": GUIDE_VERSION,
+            "guide_source": GUIDE_SOURCE, "skill_revision": SKILL_REVISION,
+            "template_origin": "assets/templates come from guide v3.2; the live guide is the source for pillars, checks and current templates",
             "generated_at": datetime.now(timezone.utc).isoformat(), "files": files}
-    write_atomic(out, data)
-    # Content snapshots permit actual before/after diffs; legacy archives remain hash-only.
-    if not snapshot.exists():
-        write_atomic(snapshot, contents)
-    print(f"PASS: generated {len(files)} hashes; guide {GUIDE_VERSION}, skill {SKILL_REVISION}; retained content snapshot")
+    write_atomic(SKILL / "VERSION.json", data)
+    print(f"PASS: generated {len(files)} hashes; templates from guide {GUIDE_VERSION}, skill {SKILL_REVISION}")
     return 0
 
 
