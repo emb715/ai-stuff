@@ -29,3 +29,9 @@ jobs:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: python scripts/commit_lint.py --range "$BASE_SHA..$HEAD_SHA"
+
+      # Runs again on `edited`, so fixing the body clears it.
+      - name: Check PR body for attribution
+        env:
+          PR_BODY: ${{ github.event.pull_request.body }}
+        run: printf '%s' "$PR_BODY" | python scripts/commit_lint.py --pr-body-file -
