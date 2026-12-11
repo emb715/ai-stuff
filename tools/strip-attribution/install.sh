@@ -1,6 +1,8 @@
 #!/bin/sh
 # Installs the strip-attribution hook into user settings (~/.claude/settings.json).
 # Use as a cloud environment setup script, or locally without the plugin.
+# Also turns off Claude Code's built-in attribution (`attribution` key), so the trailer and footer
+# are not requested in the first place. An existing `attribution: false` is kept.
 # Idempotent: re-running replaces the hook script and keeps one settings entry.
 set -eu
 CLAUDE_HOME="${CLAUDE_CONFIG_DIR:-$HOME/.claude}"
@@ -25,6 +27,7 @@ s.hooks.PreToolUse.push({ matcher: "Bash|mcp__.*[Gg]it[Hh]ub.*", hooks: [{ type:
 s.hooks.PostToolUse = (s.hooks.PostToolUse ?? []).filter(
   (g) => !(g.hooks ?? []).some((h) => String(h.command).includes("strip-attribution.mjs")));
 s.hooks.PostToolUse.push({ matcher: "mcp__.*[Gg]it[Hh]ub.*create_pull_request", hooks: [{ type: "command", command, timeout: 10 }] });
+if (s.attribution !== false) s.attribution = { ...(s.attribution ?? {}), commit: "", pr: "", sessionUrl: false };
 writeFileSync(file, `${JSON.stringify(s, null, 2)}\n`);
 '
-echo "strip-attribution hook installed in $CLAUDE_HOME/settings.json"
+echo "strip-attribution hook installed and built-in attribution turned off in $CLAUDE_HOME/settings.json"
