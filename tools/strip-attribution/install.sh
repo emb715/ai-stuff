@@ -26,7 +26,7 @@ s.hooks.PreToolUse = (s.hooks.PreToolUse ?? []).filter(
 s.hooks.PreToolUse.push({ matcher: "Bash|mcp__.*[Gg]it[Hh]ub.*", hooks: [{ type: "command", command, timeout: 10 }] });
 s.hooks.PostToolUse = (s.hooks.PostToolUse ?? []).filter(
   (g) => !(g.hooks ?? []).some((h) => String(h.command).includes("strip-attribution.mjs")));
-s.hooks.PostToolUse.push({ matcher: "mcp__.*[Gg]it[Hh]ub.*create_pull_request", hooks: [{ type: "command", command, timeout: 10 }] });
+s.hooks.PostToolUse.push({ matcher: "Bash|mcp__.*[Gg]it[Hh]ub.*", hooks: [{ type: "command", command, timeout: 30 }] });
 if (s.attribution !== false) s.attribution = { ...(s.attribution ?? {}), commit: "", pr: "", sessionUrl: false };
 writeFileSync(file, `${JSON.stringify(s, null, 2)}\n`);
 '

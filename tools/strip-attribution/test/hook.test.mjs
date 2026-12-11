@@ -4,7 +4,7 @@ import { spawnSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { rewrite, updatedInput, footerFix } from '../hook.mjs';
+import { rewrite, updatedInput, footerFix, writtenItems, healBodies } from '../hook.mjs';
 
 const HOOK = new URL('../hook.mjs', import.meta.url).pathname;
 const ATTR = '<!-- claude-projects-attribution: {"github_login":"x"} -->\n_Requested by **X** · [project thread](https://claude.ai/code/project/c?thread=t)_\n\n';
@@ -197,4 +197,46 @@ test('gh release notes and other gh api calls', () => {
 test('MCP server named GitHub (any case) is cleaned', () => {
   const out = updatedInput({ tool_name: 'mcp__claude_ai_GitHub__create_pull_request', tool_input: { body: `${ATTR}x` } });
   assert.deepEqual(out, { body: 'x' });
+});
+
+// Self-heal: a fake `gh` stands in for the API.
+const fakeGh = (bodies) => {
+  const calls = [];
+  const run = (args, input) => {
+    calls.push({ args, input });
+    if (args[1] === '-X') { bodies[args[3]] = JSON.parse(input).body; return '{}'; }
+    return `${bodies[args[1]] ?? ''}\n`;
+  };
+  return { run, calls };
+};
+const post = (tool_name, tool_input, tool_response) => ({ hook_event_name: 'PostToolUse', tool_name, tool_input, tool_response });
+
+test('self-heal patches a PR created from a piped body', () => {
+  const path = 'repos/o/r/issues/7';
+  const { run, calls } = fakeGh({ [path]: `${ATTR}## Summary\n- x${FOOT}` });
+  const input = post('Bash', { command: 'cat b.md | gh pr create --title t --body-file -' }, { stdout: 'https://github.com/o/r/pull/7\n', stderr: '' });
+  assert.deepEqual(healBodies(input, run), [path]);
+  const patch = calls.find((c) => c.args[1] === '-X');
+  assert.equal(JSON.parse(patch.input).body, '## Summary\n- x');
+});
+
+test('self-heal leaves clean bodies alone and ignores reads', () => {
+  const { run, calls } = fakeGh({ 'repos/o/r/issues/7': '## Summary\n- x' });
+  assert.deepEqual(healBodies(post('Bash', { command: 'gh pr edit 7 --add-label a' }, { stdout: 'https://github.com/o/r/pull/7' }), run), []);
+  assert.equal(calls.filter((c) => c.args[1] === '-X').length, 0);
+  assert.deepEqual(writtenItems(post('Bash', { command: 'gh pr view 7' }, { stdout: 'https://github.com/o/r/pull/7' })), []);
+  assert.deepEqual(writtenItems(post('Bash', { command: 'gh api repos/o/r/pulls/7' }, { stdout: '"html_url":"https://github.com/o/r/pull/7"' })), []);
+});
+
+test('self-heal covers gh api writes, curl and MCP issue and PR tools', () => {
+  assert.deepEqual(writtenItems(post('Bash', { command: 'gh api repos/o/r/pulls --input body.json' }, { stdout: '{"html_url":"https://github.com/o/r/pull/9"}' })), ['repos/o/r/issues/9']);
+  assert.deepEqual(writtenItems(post('Bash', { command: 'curl -X POST https://api.github.com/repos/o/r/issues -d @b.json' }, { stdout: '"html_url": "https://github.com/o/r/issues/3"' })), ['repos/o/r/issues/3']);
+  assert.deepEqual(writtenItems(post('mcp__github__create_pull_request', { owner: 'o', repo: 'r' }, '{"html_url":"https://github.com/o/r/pull/12"}')), ['repos/o/r/issues/12']);
+  assert.deepEqual(writtenItems(post('mcp__github__issue_write', {}, { url: 'https://github.com/o/r/issues/4' })), ['repos/o/r/issues/4']);
+  assert.deepEqual(writtenItems(post('Bash', { command: 'gh pr comment 7 --body x' }, { stdout: 'https://github.com/o/r/pull/7#issuecomment-1' })), []);
+});
+
+test('self-heal returns null when gh fails, so the MCP fallback still runs', () => {
+  const run = () => { throw new Error('gh: not found'); };
+  assert.equal(healBodies(post('mcp__github__create_pull_request', { owner: 'o', repo: 'r' }, 'https://github.com/o/r/pull/12'), run), null);
 });
