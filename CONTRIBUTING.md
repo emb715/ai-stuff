@@ -141,6 +141,8 @@ test(taste-loop): add judge check and round 3
 chore(taste-loop): deprecate experiment
 ```
 
+No AI attribution in commits or PR bodies: no Claude `Co-Authored-By` or `Claude-Session` trailers, no "Generated with Claude Code" lines or session links, and no "Requested by" lines or attribution comments in PR bodies (`.claude/rules/no-attribution.md`). Human co-authors are fine. The commit-msg hook and CI reject them.
+
 PRs are squash-merged, so the **PR title becomes the commit on `main`** and must follow the same format; GitHub appends ` (#N)`, which does not count toward the limit.
 
 Checked by `scripts/commit_lint.py`:
