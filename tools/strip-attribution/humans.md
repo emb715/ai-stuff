@@ -26,7 +26,7 @@ Built first in the neurodiveragents repo as a project-level Bash hook (closed PR
 ## Known gaps
 
 - REST calls from scripts (Python, Node) and GitHub Enterprise hosts are not handled.
-- The footer the GitHub MCP server adds on `create_pull_request` is removed only when Claude follows the PostToolUse context.
+- After a PR or issue is written, the hook reads the stored body back with `gh` and patches it if attribution got through (piped bodies, the GitHub MCP server's footer). Without `gh`, the MCP footer is removed only when Claude follows the PostToolUse context.
 - Environments without the setup line have no hook at all. This was the likely cause of a footer reported on 2026-11-27 from a session in another project.
 
 Promoted from `experiments/` to `tools/` on 2026-11-25 after one local plugin run and one cloud environment run both produced clean bodies.

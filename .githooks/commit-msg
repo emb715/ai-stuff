@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# commit-msg guardrail: rejects commits whose header is not a Conventional Commit.
+# commit-msg guardrail: rejects commits whose header is not a Conventional Commit
+# or that carry AI attribution (Claude trailers, "Generated with Claude Code", session links).
 # Mirrors the CI check in .github/workflows/commit-lint.yml.
 #
 # Enable once per clone with:
@@ -11,7 +12,7 @@ REPO_ROOT="$(git rev-parse --show-toplevel)"
 
 if ! python3 "$REPO_ROOT/scripts/commit_lint.py" --file "$1"; then
     echo ""
-    echo "Commit blocked: message header must be 'type(scope): subject'."
+    echo "Commit blocked: fix the problems above (header 'type(scope): subject', no AI attribution)."
     echo "Your message is kept in .git/COMMIT_EDITMSG; fix it and commit again."
     exit 1
 fi

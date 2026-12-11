@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check commit messages and PR titles against Conventional Commits.
+"""Check commit messages and PR titles against Conventional Commits, and reject AI attribution.
 
 Header format:  type(scope)!: subject
   - type:    one of TYPES below
@@ -7,10 +7,16 @@ Header format:  type(scope)!: subject
   - !:       optional, marks a breaking change
   - subject: imperative, no trailing period, header at most MAX_HEADER chars
 
+Attribution (see .claude/rules/no-attribution.md): commit messages must not carry Claude
+co-author or session trailers, "Generated with/by Claude Code" lines or session links; PR bodies
+must not carry those, "Requested by ... [project thread]" lines or claude-projects-attribution
+comments. Human Co-Authored-By trailers are allowed.
+
 Usage:
   python3 scripts/commit_lint.py --title "feat(x): add y"   # one header (PR title)
   python3 scripts/commit_lint.py --file .git/COMMIT_EDITMSG # commit-msg hook
   python3 scripts/commit_lint.py --range origin/main..HEAD  # every non-merge commit
+  python3 scripts/commit_lint.py --pr-body-file body.md     # PR body ("-" reads stdin)
 
 Exit code 0 when all messages pass, 1 otherwise. Standard library only.
 """
@@ -49,6 +55,32 @@ PR_SUFFIX_RE = re.compile(r" \(#\d+\)$")
 # Messages git or GitHub write on their own; skipped, not judged.
 AUTO_RE = re.compile(r'^(Merge |Revert "|fixup! |squash! |amend! )')
 
+# Attribution lines Claude Code or the platform add. Matched per line, case-insensitively, at the
+# start of the line (except session links), so prose that quotes a pattern passes.
+COMMIT_ATTRIBUTION = (
+    (re.compile(r"^co-authored-by:.*<noreply@anthropic\.com>", re.I), "Claude Co-Authored-By trailer"),
+    (re.compile(r"^claude-session:", re.I), "Claude-Session trailer"),
+    (re.compile(r"^[_*]*(?:\U0001F916\s*)?generated (?:with|by) \[?claude code", re.I), "'Generated with Claude Code' line"),
+    (re.compile(r"claude\.ai/code/session_", re.I), "Claude session link"),
+)
+PR_ATTRIBUTION = COMMIT_ATTRIBUTION + (
+    (re.compile(r"^<!--\s*claude-projects-attribution", re.I), "claude-projects-attribution comment"),
+    (re.compile(r"^[_*]*requested by .*\[project thread\]", re.I), "'Requested by' line"),
+)
+
+
+def check_attribution(text: str, patterns=COMMIT_ATTRIBUTION) -> list[str]:
+    """Return one problem per attribution line found in a commit message or PR body."""
+    problems = []
+    for line in text.splitlines():
+        if line.startswith("#"):
+            continue
+        for pattern, name in patterns:
+            if pattern.search(line.strip()):
+                problems.append(f"remove the {name}: {line.strip()[:80]}")
+                break
+    return problems
+
 
 def check_header(header: str) -> list[str]:
     """Return a list of problems with one header line (empty when valid)."""
@@ -83,13 +115,20 @@ def first_line(message: str) -> str:
 
 
 def commits_in_range(rev_range: str) -> list[tuple[str, str]]:
+    """Return (short sha, full message) for every non-merge commit in the range."""
     out = subprocess.run(
-        ["git", "log", "--no-merges", "--format=%h%x00%s", rev_range],
+        ["git", "log", "--no-merges", "--format=%h%x00%B%x1e", rev_range],
         check=True,
         capture_output=True,
         text=True,
     ).stdout
-    return [tuple(line.split("\x00", 1)) for line in out.splitlines() if line]
+    commits = []
+    for record in out.split("\x1e"):
+        record = record.strip("\n")
+        if record:
+            sha, message = record.split("\x00", 1)
+            commits.append((sha, message))
+    return commits
 
 
 def main() -> int:
@@ -98,19 +137,39 @@ def main() -> int:
     group.add_argument("--title", help="check one header, e.g. a PR title")
     group.add_argument("--file", help="check the first line of a commit message file")
     group.add_argument("--range", help="check every non-merge commit in a git range")
+    group.add_argument("--pr-body-file", help="check a PR body for attribution ('-' reads stdin)")
     args = parser.parse_args()
+
+    if args.pr_body_file is not None:
+        if args.pr_body_file == "-":
+            body = sys.stdin.read()
+        else:
+            with open(args.pr_body_file, encoding="utf-8") as fh:
+                body = fh.read()
+        problems = check_attribution(body, PR_ATTRIBUTION)
+        for problem in problems:
+            print(f"FAIL PR body: {problem}")
+        if problems:
+            print("\nSee .claude/rules/no-attribution.md. Edit the PR body; the check runs again.")
+            return 1
+        print("OK: PR body has no attribution")
+        return 0
 
     if args.title is not None:
         items = [("title", args.title.strip())]
     elif args.file is not None:
         with open(args.file, encoding="utf-8") as fh:
-            items = [("message", first_line(fh.read()))]
+            # `git commit -v` appends the diff below a scissors line; it is not the message.
+            items = [("message", fh.read().split("# ------------------------ >8", 1)[0])]
     else:
         items = commits_in_range(args.range)
 
     failed = 0
-    for label, header in items:
+    for label, message in items:
+        header = first_line(message)
         problems = check_header(header)
+        if label != "title":
+            problems += check_attribution(message)
         if problems:
             failed += 1
             print(f"FAIL {label}: {header}")
