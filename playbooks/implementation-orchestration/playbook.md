@@ -135,7 +135,7 @@ Provide the review agent:
 
 1. Create a feature branch from `main` (or the repo's default branch). If `main` is checked out elsewhere, branch from `origin/main`: `git fetch origin main && git checkout -b <branch> origin/main`.
 2. Stage only the feature files (explicit `git add` with file paths, not `git add .`). Exclude unrelated working-tree changes.
-3. Commit with a descriptive message matching the repo's convention. Do not add co-author lines unless the repo uses them.
+3. Commit with a descriptive message matching the repo's convention. No AI attribution: no Co-Authored-By trailers, "Generated with" footers or session links (see `.claude/rules/no-attribution.md`).
 4. If handoffs produced additional commits (tests, optimizations, refactors), commit those separately with scoped messages.
 5. Push the branch: `git push -u origin <branch>`.
 
