@@ -87,3 +87,16 @@ Revision 2026-10-08.2 adds final evidence and a machine-readable hard-quality gr
 Source history already contained two different manifests using revision 2026-10-07.2. Its archived manifest and content snapshot did not agree, while the live manifest matched the content snapshot. Both pre-existing histories were retained without rewriting either, and the former live VERSION.json was preserved byte-for-byte as `references/version-history/v3.2-2026-10-07.2-conflict-cea9ce35c2d0.json` (filename suffix was its SHA-256 prefix). The new canonical revision is 2026-10-08.1. Do not treat the colliding old revision label as uniquely identifying a manifest.
 
 **That preserved copy was deleted on 2026-10-21, before this skill was ever committed, and is not recoverable.** It was untracked at the time, so no git object exists and no backup was available. Only the archived side of the collision survives, as `v3.2-2026-10-07.2.json`; the former live manifest that disagreed with it is gone. The instruction above to "select the exact preserved evidence" can therefore no longer be followed for revision 2026-10-07.2 — treat that revision's manifest history as single-sided and incomplete. The deletion was a review decision made on a mistaken reading of the file as accidental tooling output; it is recorded here rather than silently dropped, because the collision it documented is the reason the revision label is unreliable.
+
+
+## 2026-12-11 guide-first rewrite (supersedes "Why this structure" and the vendored references)
+
+The guide now publishes what this skill used to copy: a versioned `llms.txt`, per-pillar Markdown with a structured `check:` block (signals, safe negative test, verified-when, owner, who runs it), a combined `checks.md`, and `base` / `check` / `setup` prompts. Keeping a second copy here is what froze the skill at 26 pillars while the guide reached 27, so the copy went: tier references, the assessment matrix, output examples and the in-tree version-history snapshots (about 600 KB; git history keeps them).
+
+What stayed is what the guide can't hold: the deterministic inventory, the adoption and drift scripts, and the evidence rules learned from earlier evals (actor-scoped enforcement, aggregate counts, disposable negative tests, unknown diagnosis cost, local hooks vs no-bypass). Those rules are candidates to move into the guide's `base.md`; until then they live in SKILL.md section 3.
+
+Two answer rules were added after blind grading: base.md's Impact field limited to the value card dropped system impact (merge blocking while a gate is red) and its Approval field let answers drift into scope statements. SKILL.md widens both. If the guide's base.md adopts them, delete section 4's first half.
+
+`generate` no longer writes archives or content snapshots; `VERSION.json` lists current hashes only. Old adoption manifests still read: drift compares against current hashes, as before.
+
+Eval method used: old skill snapshot vs new skill, guide served from a local build of the guide branch (links map to the local folder), runners read-only with no network, answers graded blind by a separate model with randomized labels. Grade the same answers twice before trusting a one-point difference.

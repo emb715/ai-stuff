@@ -72,7 +72,7 @@ This table is a snapshot. The filesystem is authoritative — `ls` the content d
 | [change-impact-diagram](skills/change-impact-diagram/) | Diagram how a code change impacts the system and its primitives; four mermaid diagram types, three output modes | validated |
 | [design-system-first-styles](skills/design-system-first-styles/) | Write UI styles as a design system — name things not places, find the existing pattern first, reach for the highest layer; CSS, utility classes, CSS-in-JS, native toolkits | validated |
 | [liteparse](skills/liteparse/) | Parse PDFs and other documents locally with lit — fast spatial text parsing with bounding boxes, OCR (Tesseract bundled), page screenshots, text/markdown/JSON output | validated |
-| [lean-agentic-baseline](skills/lean-agentic-baseline/) | Assess and adapt a repo's AI-engineering setup against 26 Lean Agentic pillars; inventory, fit assessment, bounded adoption, drift checks | validated |
+| [lean-agentic-baseline](skills/lean-agentic-baseline/) | Check or set up a repo's AI-engineering practices against the 27 Lean Agentic pillars, using the guide's published prompts; inventory, bounded adoption, drift checks | validated |
 | [issues-to-roadmap](skills/issues-to-roadmap/) | Turn a planning session into agent-ready issues in a tracker, then group them upward into milestones, a project and a roadmap proposal | validated |
 | [ai-stuff-artifact-router](skills/ai-stuff-artifact-router/) | Route a task to the right vault playbook by what you have and what you want; chains, declines, playbooks-only | validated |
 

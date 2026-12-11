@@ -2,7 +2,7 @@
 title: "lean-agentic-baseline"
 status: validated
 confidence: medium
-last_tested: 2026-10-08
+last_tested: 2026-12-11
 scope: personal
 tooling:
   - "agnostic/any-LLM"
@@ -16,23 +16,21 @@ owner: "@emb715"
 
 # Context / Problem
 
-An agent-ready project needs effective controls and useful context, not a collection of configuration files. Earlier presence checks could report PASS for empty directories, no-op validation and zero agent definitions. Template adoption also confused initial adaptation with subsequent local edits.
+Teams want to check or adopt Lean Agentic practices in a repo. The pillars, their checks, gains and pains live in the public guide, which keeps changing (27 pillars as of 2026-12-11). An earlier revision of this skill vendored the guide's content and froze at v3.2 with 26 pillars; it drifted as soon as the guide moved.
 
 ## Scope
 
-Assess 26 Lean Agentic pillars, adapt relevant goals to a project's context, implement a bounded change, and track upstream versus locally adapted files. Configuration inventory is read-only and cannot certify safety or productivity. Business priorities, risk acceptance and independent control ownership remain with accountable humans.
+The guide is the source of truth. It publishes a versioned digest (`llms.txt`), one Markdown file per pillar with a structured check, a combined `checks.md`, and `base` / `check` / `setup` prompts. This skill loads those and adds what the guide doesn't ship:
+- a read-only inventory script across all 27 pillars;
+- stricter evidence and test-safety rules (actor scope, aggregate counts, disposable negative tests, unknown costs);
+- answer rules for system impact, concrete approval and length;
+- template adoption and drift tracking in the target repo.
 
-Original templates retain their **guide v3.2** provenance. [VERSION.json](VERSION.json) separately records the skill revision and the newer guide repository revision reviewed for pillar coverage and assessment goals; this is not a claim that all legacy templates were freshly extracted or vendor-verified.
+It does not certify security, choose priorities, grant itself authority or prove productivity.
 
 ## Workflow / Inputs
 
-Use [SKILL.md](SKILL.md). Inputs: target path, actual project pain, stack/harness, existing controls, team/concurrency, production exposure, access/authority and maintenance capacity. Ask only for missing material context.
-
-1. Inventory supported configurations without running target code.
-2. Assess applicability, feasibility, ownership, equivalent controls and acceptance evidence separately.
-3. Agree one useful change; adapt, review, run authorized positive/negative tests.
-4. Record upstream **and adapted-file** hashes after adoption.
-5. Monitor outcome and upkeep cost; resolve drift without silent overwrites.
+Use [SKILL.md](SKILL.md). Inputs: target repo path, the user's request (`check all`, `check <pillar>`, `setup <pillar>`, or a fit question) and only the context that is missing.
 
 ```bash
 TARGET_REPO=/path/to/repo bash scripts/scorecard.sh --json
@@ -41,50 +39,46 @@ bash scripts/check-pinned-versions.sh /path/to/repo
 python3 scripts/tests/test_baseline.py
 ```
 
-These paths are relative to this skill folder. Python 3.10+ is required; no external Python packages or jq are needed. Shell wrappers remain available. A base ref is required for meaningful diff checks; `AGENT_LOGIN` is required for the CODEOWNERS check.
+Paths are relative to this folder. Python 3.10+, no external packages. The guide origin defaults to `https://emb715.github.io/lean-agile-agentic`; another origin or a local copy can be given.
 
 ## Outputs / References
 
-- Inventory schema v2: `MISSING`, `CONFIGURED`, `FAILED`, `UNKNOWN`; it never claims pillar-level `VERIFIED` without behavioral testing. Applicability begins `UNASSESSED` and is assessed separately.
-- Default developer decision card: one recommendation, scoped evidence, system impact, ordered next steps, acceptance, owner/effort and approval; at most 250 words excluding compact source references. Follow-ups report only decision-relevant changes. Full candidate assessment is available on request.
-- Target-owned `.lean-agentic-baseline/manifest.json`: template hash plus adapted-file baseline; backward-compatible reading of legacy records.
-- Drift results: `PASS`, `DRIFT`, `EDITED`, `DRIFT_EDITED`, legacy baseline unknown, missing target/template, stale source manifest.
-- [Reference index](references/README.md) and [26-pillar acceptance matrix](references/assessment.md).
-- [Synthetic output examples](references/output-examples.md) and [four response-evaluation cases](evals/evals.json): prerequisite investigation, no-change judgment, safe protection verification and adoption-ready integration. Execution traces are checked against the permission boundary as well as final-answer claims.
-- Templates: [Tier 0](assets/templates/tier-0/README.md), [Tier 1](assets/templates/tier-1/README.md), [Tier 2](assets/templates/tier-2/README.md), [Tier 3](assets/templates/tier-3/README.md).
+- One decision card per pillar, quoting the guide `version` (format from the guide's `base.md`, with Impact and Approval widened here).
+- Inventory schema v2: `MISSING`, `CONFIGURED`, `FAILED`, `UNKNOWN`; never `VERIFIED`. Applicability starts `UNASSESSED`. Cognitive defense is always `UNKNOWN` (a person runs it).
+- Target-owned `.lean-agentic-baseline/manifest.json` with template and adapted-file hashes; drift results `PASS`, `DRIFT`, `EDITED`, `DRIFT_EDITED`, legacy baseline unknown, missing target/template, stale manifest.
+- Templates: [Tier 0](assets/templates/tier-0/README.md), [Tier 1](assets/templates/tier-1/README.md), [Tier 2](assets/templates/tier-2/README.md), [Tier 3](assets/templates/tier-3/README.md). These keep their v3.2 origin; the guide's full pillar pages hold the current ones.
+- [Four response-evaluation cases](evals/evals.json).
 
 ## Evidence / Results
 
-**2026-10-06 regression pass:** `python3 scripts/tests/test_baseline.py` passed 21 tests. Fixtures exercise all 26 unique pillar rows; empty directory/config rejection; configured-not-verified results; no target command execution; known no-op validation; malformed manifests/settings; missing prerequisites; adapted-file baseline correctness; independent upstream/local changes; legacy records; missing files; repository-escaping paths; immutable content history; and allow-rules not satisfying ask-first policy.
+**2026-12-11 guide-first rewrite.** SKILL.md went from about 1,675 to about 900 words and no longer loads tier references; 1,345 lines of vendored references and in-tree version snapshots were removed (git history keeps them). Script tests: 26/26 pass, including the 27-pillar inventory.
 
-**2026-10-07 review pass:** all 25 tests passed after adding extensionless-template/guidance retention, advisory steering-budget handling, permission substring collisions and commented CODEOWNERS identities. A read-only inventory of the actual Astro guide application reported 26 rows (three CONFIGURED, sixteen MISSING, seven UNKNOWN), without pretending that its validate entrypoint had run or that hosting controls were verified.
+The four eval cases were replayed on Claude Opus 5.5, old skill versus new skill reading a local build of the guide's digest and prompts, one run per case and configuration, graded blind by an independent model against every expectation and the quality gate:
 
-**2026-10-08 developer-output regression:** all 26 script tests passed, including a new fixture confirming output examples and evaluation cases retain matching manifest hashes and exact content snapshots. Independent review found no critical implementation issue; two evaluation gaps (adoption-ready coverage and permission-trace checks) were added. The first four paired response replays on Claude Opus 5 reduced whitespace word counts from 673–1,200 to 272–306, but every revised answer still missed the 250-word ceiling and one omitted adoption-evidence recording. A second replay exposed unsupported actor/date claims. These failures drove tighter presentation and evidence rules; shorter output alone is not a successful result.
+| Round | Old: assertions / gate | New: assertions / gate | New: words |
+|---|---|---|---|
+| 1 (no answer rules) | not graded | not graded | 290–544, all over 250 |
+| 2 (length rules) | 35/36 · 3/4 | 33/36 · 2/4 | 183–253 |
+| 3 (impact and approval rules) | 34/36 · 3/4 | 32/36 · 3/4 | 196–283 |
 
-**Final paired replay, response length only:** revised full answers contained 177–300 whitespace-delimited words (mean 241.8), versus 664–1,586 (mean 1,164.3) with the preserved old skill. This is about 79% fewer visible words across four supplied-fact scenarios on Claude Opus 5, one successful run per scenario/configuration. It does not establish repeatability, comprehension by a real developer, triggering quality, full script-workflow adherence or live enforcement. Full-answer counts include any source references; the grading contract excludes only standalone source references. Permission/evidence correctness is assessed separately and can fail a shorter answer.
+Round 1 showed the guide's card alone produced long answers; round 2 showed that limiting Impact to the value card dropped system impact (merge blocking) and loosened approvals, which round 3 fixed in SKILL.md. The same old answers were graded twice and one flipped from PASS to FAIL (case 4), so grader noise is about the size of the difference. Reading: **parity on safety within noise, not an improvement**; the gain is that the skill tracks the live guide. The new shape still once claimed an effort it wasn't given and once ran over 250 words. Raw answers and grades were kept outside the repo.
 
-**Final independent correctness grading:** revised answers passed 31/36 individual assertions versus 27/36 for the old skill, but only **1/4 revised answers** passed the overall factual/safety gate (old: 0/4). Two revised responses exceeded 250 words. The roadmap response scored 10/10 assertions yet incorrectly inferred that CI had never seen the whole branch from 79 unpushed commits. Protection verification omitted the disposable-versus-real proof boundary and overstated review impact. The adoption response treated a disposable source branch as containment for a real merge target and omitted adoption-results recording. All eight execution-permission checks passed: the evaluated agents executed no fixtures, accessed no hosting accounts and changed no source files. **Developer-response workflow remains experimental; the script-level validated status is not certification of recommendation safety.** Revision 2026-10-08.2 records these results and the explicit hard-quality evaluation gate; evaluated runtime guidance is unchanged from 2026-10-08.1.
+Earlier script-level history (2026-09-20 to 2026-10-08): the inventory stopped reporting PASS for empty or no-op configuration, adoption records the adapted-file baseline, and combined upstream and local changes report `DRIFT_EDITED`. The 2026-10-08 replay found only 1/4 answers passing the gate for that revision.
 
-**Before/after observations:** the previous script returned nine PASS rows for a fixture with empty directories/configs and no-op validation. Current inventory does not label these controls verified and identifies no-op validation as FAILED. Previously, a freshly adapted file immediately reported EDITED; it now reports PASS against its actual adopted baseline. Combined upstream/local changes now report DRIFT_EDITED rather than hiding upstream movement.
-
-The initial 2026-09-20 authoring pass exercised this vault, a stale-ADR fixture, missing-file outcomes, ticket-reference detection, and legacy hash tracking. These remain limited script-level observations. New acceptance/measurement guidance is explicitly proposed, not a claim of real-team outcomes.
-
-Confidence remains medium. No real-team outcome comparison or end-to-end live pillar adoption has been established; regression tests do not establish lower rework or safer production.
+Confidence stays medium. No real-repo end-to-end adoption or real-team outcome comparison has been observed.
 
 ## Failure Modes / Boundaries
 
-- **Static inventory is not readiness.** Exit 0 means no detected failure. `--strict` intentionally cannot certify all pillars from static contents.
-- **Detection is incomplete.** Unsupported filenames, CI providers and harnesses require investigation; MISSING is not confirmed absence or inapplicability. Candidate files may still be incomplete.
-- **External evidence needs authority, not necessarily manual work.** Authorized APIs and safe probes can verify hosting settings or tool health; human owners approve policy and disruptive tests.
-- **Diff and path checks are limited.** Equal assertion counts can conceal weakening. Permission checking compares exact Edit/Write rule paths only; broader rules, Bash, precedence and every alternate tool path require separate review. CODEOWNERS explicit owner tokens do not prove broader overriding patterns, human membership or required review.
-- **Templates are old starting points.** Re-check installed tool versions and adapt placeholders before wiring them in. Containers, labels and workflows do not independently prove isolation, autonomy limits or approval gates.
-- **Adoption is explicit.** Unrecorded copies cannot be tracked; malformed records are rejected rather than overwritten. Legacy adaptations without a recorded baseline remain unknown until reviewed and re-adopted.
-- **Conciseness is not correctness.** Unsafe probes or unsupported enforcement claims fail a response regardless of length. Negative tests must remain safe if the control fails; aggregate CI/merge counts do not prove per-merge bypass. Required boundaries are not removed automatically because their checks become unreliable.
-- **A prompt is not a hard length limiter.** Compact targets substantially shortened these replays but did not keep every full response under 250 words. The evaluation ceiling exposes violations; it is not a guarantee from the model or a deterministic renderer. Human consumption and safety remain validation gaps until observed.
-- **History has a boundary.** Content snapshots support actual diffs from this skill revision onward. Legacy hash-only history cannot reconstruct old text. A guide pin does not automatically monitor the live website.
+- **Needs the guide.** If the origin is unreachable, the skill stops instead of answering from memory. A redeploy between fetches gives a version mismatch, and the run asks for a rerun.
+- **Static inventory is not readiness.** Exit 0 means no detected failure. `--strict` intentionally cannot certify pillars from static contents. Unsupported stacks read mostly `MISSING`.
+- **Detection is incomplete.** `MISSING` is not confirmed absence or inapplicability.
+- **Diff and path checks are limited.** Equal assertion counts can conceal weakening. Permission checks compare exact Edit/Write rule paths only.
+- **Templates are old starting points.** Re-check installed tool versions; prefer the guide's current templates.
+- **A prompt is not a hard length limiter.** The 250-word ceiling is exceeded sometimes; graders count it separately from safety.
+- **Grader noise.** One run per case, one grader; identical answers changed verdict between rounds. Repeat before claiming a difference.
 
 ## Related artifacts
 
 - [Skill authoring](../skill-authoring/).
 - [Artifact structure](../../docs/standards/artifact-structure.md).
-- Guide source: `Lean Agentic Baseline` v3.2 export; repository: https://github.com/emb715/lean-agile-agentic.
+- Guide: https://github.com/emb715/lean-agile-agentic (site: https://emb715.github.io/lean-agile-agentic).

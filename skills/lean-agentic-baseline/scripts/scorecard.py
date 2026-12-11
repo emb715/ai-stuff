@@ -36,6 +36,7 @@ PILLARS = [
     (3, "metrics", "Metrics & evals"),
     (3, "meta", "Meta framework & drift"),
     (3, "onboarding", "Onboarding & contributors"),
+    (3, "defense", "Cognitive defense"),
 ]
 
 
@@ -155,6 +156,7 @@ def inventory(root):
     put("metrics", "UNKNOWN", "Inspect attributed follow-up fix-rate cohorts, observation window, review effort and delivery outcomes; validate data definitions.")
     detect("meta", [".github/workflows/drift.y*ml", "scripts/steering-drift.sh"],
            "A script is not a schedule: inject harmless drift and confirm detection, assignment and resolution.")
+    put("defense", "UNKNOWN", "Run by a person: the change author answers the guide's five questions with the code closed; gaps become tasks. Files cannot show this.")
     detect("onboarding", ["ONBOARDING.md", "CONTRIBUTORS.md", "CONTRIBUTING.md"],
            "Check onboarding and contribution coverage; have a newcomer complete the first task without undocumented help.")
 

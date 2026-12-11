@@ -58,12 +58,13 @@ class BaselineTests(unittest.TestCase):
         data["files"][TEMPLATE] = "sha256:" + hashlib.sha256(source.read_bytes()).hexdigest()
         (skill / "VERSION.json").write_text(json.dumps(data))
 
-    def test_all_26_pillars_once_and_unassessed(self):
+    def test_all_27_pillars_once_and_unassessed(self):
         result, rows, data = self.score()
         self.assertEqual(result.returncode, 0)
-        self.assertEqual(data["pillar_count"], 26)
-        self.assertEqual(len(rows), 26)
+        self.assertEqual(data["pillar_count"], 27)
+        self.assertEqual(len(rows), 27)
         self.assertIn("where", rows)
+        self.assertEqual(rows["defense"]["evidence"], "UNKNOWN")
         self.assertTrue(all(row["applicability"] == "UNASSESSED" for row in rows.values()))
         self.assertTrue(all(row["evidence"] != "VERIFIED" for row in rows.values()))
 
@@ -142,7 +143,7 @@ class BaselineTests(unittest.TestCase):
         skill = self.pin_skill()
         version = json.loads((skill / "VERSION.json").read_text())
         template = "assets/templates/tier-3/CODEOWNERS"
-        for path in [template, "SKILL.md", "README.md", "references/assessment.md"]:
+        for path in [template, "SKILL.md", "README.md", "evals/evals.json"]:
             self.assertIn(path, version["files"])
         self.file(".github/CODEOWNERS", "* @example-org/maintainers\n")
         result = self.run_script("adopt.sh", template, ".github/CODEOWNERS", skill=skill)
@@ -156,15 +157,12 @@ class BaselineTests(unittest.TestCase):
         self.assertIn("EDITED", result.stdout)
         self.assertNotIn("DRIFT", result.stdout)
 
-    def test_output_examples_and_evals_are_pinned_with_content(self):
+    def test_evals_are_pinned(self):
         skill = self.pin_skill()
         version = json.loads((skill / "VERSION.json").read_text())
-        key = version["guide_version"] + "-" + version["skill_revision"]
-        contents = json.loads((skill / "references/version-history" / (key + ".contents.json")).read_text())
-        for path in ["references/output-examples.md", "evals/evals.json"]:
-            self.assertEqual(version["files"][path], "sha256:" + hashlib.sha256((skill / path).read_bytes()).hexdigest())
-            self.assertEqual(contents[path], (skill / path).read_text())
-        cases = json.loads((skill / "evals/evals.json").read_text())["evals"]
+        path = "evals/evals.json"
+        self.assertEqual(version["files"][path], "sha256:" + hashlib.sha256((skill / path).read_bytes()).hexdigest())
+        cases = json.loads((skill / path).read_text())["evals"]
         self.assertEqual(len(cases), 4)
         self.assertEqual(len({case["id"] for case in cases}), 4)
         self.assertTrue(all(case["expectations"] for case in cases))
@@ -234,16 +232,15 @@ class BaselineTests(unittest.TestCase):
         self.assertEqual(result.returncode, 1)
         self.assertEqual(manifest.read_bytes(), original)
 
-    def test_history_retains_content_and_cannot_be_overwritten(self):
+    def test_generate_tracks_shipped_files_without_snapshots(self):
         skill = self.pin_skill()
-        contents = list((skill / "references/version-history").glob("*.contents.json"))
-        self.assertEqual(len(contents), 1)
-        self.assertEqual(json.loads(contents[0].read_text())[TEMPLATE], (skill / TEMPLATE).read_text())
-        before = (skill / "VERSION.json").read_bytes()
-        (skill / TEMPLATE).write_text("Unversioned template edit\n")
+        (skill / TEMPLATE).write_text("Template edit\n")
         result = self.run_script("generate-version-manifest.sh", skill=skill)
-        self.assertEqual(result.returncode, 1)
-        self.assertEqual((skill / "VERSION.json").read_bytes(), before)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        version = json.loads((skill / "VERSION.json").read_text())
+        self.assertEqual(version["files"][TEMPLATE], "sha256:" + hashlib.sha256((skill / TEMPLATE).read_bytes()).hexdigest())
+        self.assertFalse(any(path.startswith("references/") for path in version["files"]))
+        self.assertFalse((skill / "references").exists())
 
     def test_permission_allow_rule_cannot_satisfy_ask_first(self):
         self.file("docs/PERMISSIONS.md", "## Ask first\n- `.github/**`\n")
