@@ -19,7 +19,7 @@ Criteria reach the tracker; scratch notes do not. A criterion you cannot state m
    - every milestone, open and closed
    - the projects, and which kind and impact labels already exist
    - the repo's own decision index (`docs/decisions/INDEX.md`, `docs/adr/`). Templates or examples of ADRs are not decisions.
-   - **house conventions**: how this team already files. The best evidence is an earlier run of this skill — a PRD with `Splits into`, issues with `Closed by`. Note its title prefixes, area labels, milestone naming, whether the repo uses issue types and sub-issues, and where design content went. Adopt them, and write them on the proposal's `House conventions` line so a reviewer sees what was copied. A convention that contradicts this skill (no out-of-scope, criteria nobody can check) is named, not copied.
+   - **house conventions**: how this team already files. The best evidence is an earlier run of this skill — a PRD with `Splits into`, issues with `Closed by`. Note its title prefixes, area labels, milestone naming, whether the repo uses issue types and sub-issues, its `.github/ISSUE_TEMPLATE/` files and whether they set `type:`, and where design content went. Adopt them, and write them on the proposal's `House conventions` line so a reviewer sees what was copied. A convention that contradicts this skill (no out-of-scope, criteria nobody can check) is named, not copied.
    - the token's scopes, before the project level is planned (GitHub: `gh auth status`).
 
    Every read above either happened or is named as missing. With no `gh` and only an MCP server, use its tools for each read; for any read it has no tool for — milestones and projects are the usual ones — stop and list which reads are missing. Mark the Tracker line partial, and propose no milestone or project that could duplicate one you could not see unless the human confirms none exists.
@@ -30,6 +30,8 @@ Criteria reach the tracker; scratch notes do not. A criterion you cannot state m
    gh issue list --state all --limit 200 --json number,title,milestone,labels
    gh api "repos/<owner>/<repo>/milestones?state=all" --paginate
    gh label list
+   gh api "orgs/<owner>/issue-types" -q '.[].name'   # org-owned repos; a user-owned repo has Task, Bug, Feature
+   ls .github/ISSUE_TEMPLATE/ 2>/dev/null
    gh project list --owner <owner>   # only with the `project` token scope
    ```
    `gh project list` needs the `project` scope — check `gh auth status`. If it is absent, the proposal says the project level will be skipped and that `gh auth refresh -s project` (run by the human) restores it; do not plan a project you cannot create.
@@ -100,14 +102,37 @@ Criteria reach the tracker; scratch notes do not. A criterion you cannot state m
    ```
    `gh issue create` also takes `--project <title>`, which replaces step 4 for an existing project.
 
-   **Sub-issues and issue types**, when step 3 found the repo uses them. `gh` 2.89 has no flag for either, so they go through the REST API. A PRD's specs and a design's citing specs become its sub-issues; the kind maps to the repo's issue type if one matches (do not create types — they are an org setting):
+   **Issue types.** Every issue gets a type as well as its kind label, whenever the tracker has types — not only when earlier issues used them. Labels say what template an issue follows; the type is what GitHub's issue list, filters and project fields group by. Map kind to type, using the repo's own type when one matches better:
+
+   | Kind | Type |
+   |---|---|
+   | spec, nfrd, design | Task |
+   | prd, frd (and idea PRDs) | Feature |
+   | bug | Bug |
+
+   Do not create types — they are an owner setting. An org-owned repo lists them with `orgs/<org>/issue-types`; a user-owned repo has the defaults Task, Bug and Feature and no listing endpoint. If setting a type returns 422, the tracker has no such type: record it on the `House conventions` line and file with labels only. `gh issue create` has no type flag, so set it in the same pass that creates the issue:
    ```sh
-   gh api "orgs/<org>/issue-types"                                    # the types that exist, org-owned repos only
    gh api --method PATCH "repos/<owner>/<repo>/issues/<n>" -f type="<type name>"
+   ```
+
+   **Issue templates.** If the repo has `.github/ISSUE_TEMPLATE/`, check that each kind's template carries the same `type:` and `labels:` in its front matter, so an issue a human opens from the UI matches the ones this skill files. If the repo has none, the proposal may offer to add one per kind, built from `templates/` with front matter (`name`, `about`, `type`, `labels`). Either change is a repo commit, listed under `Before filing` and made only on approval — never as a side effect of filing.
+   ```yaml
+   ---
+   name: spec
+   about: one vertical slice of new behaviour
+   type: Task
+   labels: [spec]
+   ---
+   ```
+
+   **Sub-issues and dependencies**, which `gh` has no flags for either. A PRD's specs and a design's citing specs become its sub-issues; each `Blocked by` line also becomes a tracked dependency, so GitHub shows the blocked state:
+   ```sh
    id=$(gh api "repos/<owner>/<repo>/issues/<child>" -q .id)          # the numeric id, not the issue number
    gh api --method POST "repos/<owner>/<repo>/issues/<parent>/sub_issues" -F sub_issue_id="$id"
+   blocker=$(gh api "repos/<owner>/<repo>/issues/<blocker>" -q .id)
+   gh api --method POST "repos/<owner>/<repo>/issues/<n>/dependencies/blocked_by" -F issue_id="$blocker"
    ```
-   These endpoints were written from GitHub's REST documentation and have not been run by an eval; check `gh api` errors rather than assuming success.
+   Type, sub-issue and dependency calls ran on a user-owned private repo (2026-12-11, 47 issues); type on an org-owned repo is still unrun. Check `gh api` errors rather than assuming success.
 
    **The proposal file is the ledger.** Mark each object in it `created #n` (or the URL) the moment it exists, before the next create. Report every number created. Delete the file only after every object in it exists.
 
@@ -162,7 +187,8 @@ The numbers come from the guide's trunk-based size budget, measured on human-aut
 
 Tracker: <what was read: n issues, n milestones, n projects, decision index or none — and whether the read was partial, naming each missing read>
 Canonical home: <tracker, or the home the issues link to instead of restating>
-House conventions: <what was adopted from earlier filings: title prefix, labels, milestone naming, issue types, sub-issues — or "none found">
+House conventions: <what was adopted from earlier filings: title prefix, labels, milestone naming, issue types, sub-issues, issue templates — or "none found">
+Issue types: <kind → type map in use, or "tracker has no types, labels only">
 Delivery: <per-issue PR | per-milestone PR | local build first>. Progress is reported as issue comments.
 Project scope: <present | absent — project level skipped; `gh auth refresh -s project` restores it>
 

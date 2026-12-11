@@ -86,6 +86,8 @@ gh label create <name>                                  verified  (--force updat
 gh milestone <anything>                                 DOES NOT EXIST — replaced with gh api --method POST
 ```
 
+**Issue types, sub-issues and dependencies (2026-12-11).** Run on a user-owned private repo, 47 issues: `PATCH issues/<n> -f type=` set Task, Feature and Bug; `POST issues/<p>/sub_issues` and `POST issues/<n>/dependencies/blocked_by` linked 25 sub-issues and 35 dependencies; `type:` in `.github/ISSUE_TEMPLATE/*.md` front matter applies the type to UI-filed issues. Not yet run: an org-owned repo with custom types, and the 422 path when a type is missing.
+
 The milestone defect was load-bearing: step 9 requires milestones before issues and had no command for it, so an agent would have reached for `gh milestone create` and improvised after it failed.
 
 **Sizing model validated (2026-10-08)** by an independent forecasting review, which accepted the two-phase structure and found six weaknesses. Four are fixed in the skill: the single axis serving two different predictions, the undefined line-counting rule, the `XS`/`S` boundary at 50 that changed no decision, and the `L` rule misfiling legitimately atomic changes over 400 lines (codemods, net deletions, isolated new files, generated bulk, contract changes). One is mitigated rather than fixed: the pickup agent is now obliged to state its plan's size before reading the filed band, and both numbers are stated out loud. That cannot stop an agent anchoring — reading one issue body shows it both numbers — but it produces two independent-by-instruction figures a human can compare, where before the check could not fail at all. One is left open by design — see the terminal-check boundary below.
