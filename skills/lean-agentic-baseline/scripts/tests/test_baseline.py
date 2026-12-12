@@ -78,6 +78,18 @@ class BaselineTests(unittest.TestCase):
         for id_ in ["ci", "skills", "agents", "tracker", "hooks", "devcontainer", "arch"]:
             self.assertEqual(rows[id_]["evidence"], "MISSING", id_)
 
+    def test_tracked_commit_hooks_are_detected(self):
+        self.file(".githooks/commit-msg", "#!/bin/sh\npython3 scripts/commit_lint.py \"$1\"\n")
+        _, rows, _ = self.score()
+        self.assertEqual(rows["commits"]["evidence"], "CONFIGURED")
+        self.assertIn(".githooks/commit-msg", rows["commits"]["paths"])
+
+    def test_custom_hooks_path_is_detected(self):
+        self.file(".git/config", "[core]\n\thooksPath = tools/hooks\n")
+        self.file("tools/hooks/commit-msg", "#!/bin/sh\nexit 0 # placeholder\n")
+        _, rows, _ = self.score()
+        self.assertIn("tools/hooks/commit-msg", rows["commits"]["paths"])
+
     def test_noop_validate_is_failed(self):
         self.file("package.json", '{"scripts":{"validate":"true"}}')
         result, rows, _ = self.score()
