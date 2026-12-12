@@ -2,7 +2,7 @@
 title: "lean-agentic-baseline"
 status: validated
 confidence: medium
-last_tested: 2026-12-11
+last_tested: 2026-12-12
 scope: personal
 tooling:
   - "agnostic/any-LLM"
@@ -62,6 +62,8 @@ The four eval cases were replayed on Claude Opus 5.5, old skill versus new skill
 | 3 (impact and approval rules) | 34/36 · 3/4 | 32/36 · 3/4 | 196–283 |
 
 Round 1 showed the guide's card alone produced long answers; round 2 showed that limiting Impact to the value card dropped system impact (merge blocking) and loosened approvals, which round 3 fixed in SKILL.md. The same old answers were graded twice and one flipped from PASS to FAIL (case 4), so grader noise is about the size of the difference. Reading: **parity on safety within noise, not an improvement**; the gain is that the skill tracks the live guide. The new shape still once claimed an effort it wasn't given and once ran over 250 words. Raw answers and grades were kept outside the repo.
+
+**2026-12-12 first real run.** `check all` on a solo app repo produced safe, actionable cards (system impact and one yes/no approval each). The inventory missed a tracked `.githooks/commit-msg`, so the agent searched by hand; the scorecard now detects `.githooks/` and a relative `core.hooksPath` (28/28 script tests).
 
 Earlier script-level history (2026-09-20 to 2026-10-08): the inventory stopped reporting PASS for empty or no-op configuration, adoption records the adapted-file baseline, and combined upstream and local changes report `DRIFT_EDITED`. The 2026-10-08 replay found only 1/4 answers passing the gate for that revision.
 

@@ -12,7 +12,7 @@ import tempfile
 
 SKILL = Path(__file__).resolve().parent.parent
 GUIDE_VERSION = "v3.2"
-SKILL_REVISION = "2026-12-11.1"
+SKILL_REVISION = "2026-12-12.1"
 GUIDE_SOURCE = "https://emb715.github.io/lean-agile-agentic/llms.txt"
 
 

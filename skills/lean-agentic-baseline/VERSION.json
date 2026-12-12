@@ -2,11 +2,11 @@
   "guide_title": "Lean Agentic Agile",
   "guide_version": "v3.2",
   "guide_source": "https://emb715.github.io/lean-agile-agentic/llms.txt",
-  "skill_revision": "2026-12-11.1",
+  "skill_revision": "2026-12-12.1",
   "template_origin": "assets/templates come from guide v3.2; the live guide is the source for pillars, checks and current templates",
-  "generated_at": "2026-12-11T21:44:18.532905+00:00",
+  "generated_at": "2026-12-12T00:15:41.958400+00:00",
   "files": {
-    "README.md": "sha256:7025f9db6cfd4d95cb92a6cebc1c22ad6a6eaec29bf7987b2147ead635bd145e",
+    "README.md": "sha256:076d3870f1b5025d9a962ebd860d1a76775c738000018803a689b8a5a90081c8",
     "SKILL.md": "sha256:28838587848be039762246c4ba7f97013b4937c739c93d0c98dea51c79e7e74b",
     "assets/templates/tier-0/AGENTS.md": "sha256:36a8b574779d8aeebbe085f626562f89395b8d51549431b8ebf5f9decb4007ed",
     "assets/templates/tier-0/PERMISSIONS.md": "sha256:d0d39a01f3cece33aeeef2e092bfd7af09bac4743f5b5c9aa93b65f62a1baeae",
@@ -59,9 +59,9 @@
     "scripts/checks/permissions-drift.sh": "sha256:9ac7c2f10533beb775b07050f73b48aaf6691d425219593e0845bd65189de876",
     "scripts/checks/steering-drift.sh": "sha256:2ed2ada3cc08b0f92278a79a330a12ae0afdb441b7eea1a7d128da32f354a2b3",
     "scripts/generate-version-manifest.sh": "sha256:2de77d58605cc63ce6de1c170b834095701ae45e789f9ee6d5a99b9fdff44a18",
-    "scripts/scorecard.py": "sha256:b0247af2a810489553ef46cb157fb0fc8ac5e44b1835ae36ec64ecfa0e70a130",
+    "scripts/scorecard.py": "sha256:50ad831355941515662b96f2963b22ea37f6066a323bf90076da75e9f62a4cbe",
     "scripts/scorecard.sh": "sha256:0ae036e6ec219952c7da62c741a4214e8e3325d8837025a9e6063f3c5c70343f",
-    "scripts/tests/test_baseline.py": "sha256:eee243d02a7dc0d937078e343668b9ae8633e2f8bbc998c1797c44874d110041",
-    "scripts/versioning.py": "sha256:31bb4e374d8d3f4dea6edcfc43e3714ff6d4b6c2d14609f762747c6be3d85d9c"
+    "scripts/tests/test_baseline.py": "sha256:d75fe227a3130b4485183a40a23d288b8d9d798ca239a0d4a5667305ffd015a2",
+    "scripts/versioning.py": "sha256:4ae60eae8b1f7b9caabd7a402cb9dcd41a63df97716958783db933aefcf443d0"
   }
 }

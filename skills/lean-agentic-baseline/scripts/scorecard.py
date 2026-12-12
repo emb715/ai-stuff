@@ -93,8 +93,13 @@ def inventory(root):
             "Entrypoint detected; gates were NOT run. Test a deliberate violation and compare CI."
             if gate_paths else "No supported validate entrypoint detected; inspect stack before deciding applicability.", gate_paths)
 
-    detect("commits", ["commitlint.config.*", ".commitlintrc*", "lefthook.yml", ".husky/commit-msg"],
-           "Confirm convention enforcement by rejecting an invalid commit; a config alone is insufficient.")
+    # A repo-tracked hooks dir only runs once git's core.hooksPath points at it, so read it from .git/config.
+    hooks_path = re.search(r"^\s*hookspath\s*=\s*(\S+)", text(".git/config"), re.I | re.M)
+    commit_hooks = [".githooks/commit-msg"] + ([hooks_path.group(1).rstrip("/") + "/commit-msg"]
+                                               if hooks_path and not hooks_path.group(1).startswith(("/", "~")) else [])
+    detect("commits", ["commitlint.config.*", ".commitlintrc*", "lefthook.yml", ".husky/commit-msg"] + commit_hooks,
+           "Confirm convention enforcement by rejecting an invalid commit; a config alone is insufficient. "
+           "A tracked hook dir also needs core.hooksPath set in each clone.")
     settings = {}
     settings_present = (root / ".claude/settings.json").is_file()
     if settings_present:
