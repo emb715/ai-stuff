@@ -2,7 +2,7 @@
 title: "lean-agentic-baseline"
 status: validated
 confidence: medium
-last_tested: 2026-12-12
+last_tested: 2026-12-14
 scope: personal
 tooling:
   - "agnostic/any-LLM"
@@ -40,6 +40,30 @@ python3 scripts/tests/test_baseline.py
 ```
 
 Paths are relative to this folder. Python 3.10+, no external packages. The guide origin defaults to `https://emb715.github.io/lean-agile-agentic`; another origin or a local copy can be given.
+
+### Prompts to run it
+
+Paste one of these in a session on the target repo. If the skill isn't installed, the first line tells the agent where to get it.
+
+**Quick audit (read-only, top gaps):**
+```
+Use the lean-agentic-baseline skill (skills/lean-agentic-baseline in emb715/ai-stuff if it isn't installed) to run `check all` on this repo. Run its read-only scorecard first, then follow the guide's base and check prompts. Don't write, install or push anything. Give me the inventory table and decision cards for at most the top 3 gaps, and quote the guide version.
+```
+
+**Full audit (read-only, every pillar):**
+```
+Use the lean-agentic-baseline skill (skills/lean-agentic-baseline in emb715/ai-stuff if it isn't installed) to run `check all` on this repo. Run its read-only scorecard first, then follow the guide's base and check prompts. Don't write, install or push anything. Give me the inventory table for all 27 pillars, then one decision card for every APPLICABLE or DEFERRED pillar, ordered by impact, fetching each pillar's file as needed. Keep each card within the usual length; NOT_APPLICABLE pillars get one line with the reason. Quote the guide version.
+```
+
+**One pillar (read-only):**
+```
+Use the lean-agentic-baseline skill to run `check <pillar>` on this repo (for example `check ci`). Read-only. One decision card, quoting the guide version.
+```
+
+**Adopt one pillar:**
+```
+Use the lean-agentic-baseline skill to run `setup <pillar>` on this repo (for example `setup gates`). Propose the smallest change and wait for my yes before writing. After the change, run the positive and safe negative tests and record the adoption.
+```
 
 ## Outputs / References
 
