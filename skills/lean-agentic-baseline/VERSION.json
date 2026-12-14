@@ -2,11 +2,11 @@
   "guide_title": "Lean Agentic Agile",
   "guide_version": "v3.2",
   "guide_source": "https://emb715.github.io/lean-agile-agentic/llms.txt",
-  "skill_revision": "2026-12-14.1",
+  "skill_revision": "2026-12-14.2",
   "template_origin": "assets/templates come from guide v3.2; the live guide is the source for pillars, checks and current templates",
-  "generated_at": "2026-12-14T14:04:26.211768+00:00",
+  "generated_at": "2026-12-14T19:29:59.898713+00:00",
   "files": {
-    "README.md": "sha256:bce6128b7bace774a60e58f3fb0a1d6f5956cf692fb20602b103d197e4af345c",
+    "README.md": "sha256:67b58c5922515b74d196d10eadc19903e78d3e4b771f0d6ea7b3366391126663",
     "SKILL.md": "sha256:f60813e7e3232aa5ddd6d269e007a1110f84c777fe3a4885728bd7dce5ead33d",
     "assets/templates/tier-0/AGENTS.md": "sha256:36a8b574779d8aeebbe085f626562f89395b8d51549431b8ebf5f9decb4007ed",
     "assets/templates/tier-0/PERMISSIONS.md": "sha256:d0d39a01f3cece33aeeef2e092bfd7af09bac4743f5b5c9aa93b65f62a1baeae",
@@ -62,6 +62,6 @@
     "scripts/scorecard.py": "sha256:50ad831355941515662b96f2963b22ea37f6066a323bf90076da75e9f62a4cbe",
     "scripts/scorecard.sh": "sha256:0ae036e6ec219952c7da62c741a4214e8e3325d8837025a9e6063f3c5c70343f",
     "scripts/tests/test_baseline.py": "sha256:d75fe227a3130b4485183a40a23d288b8d9d798ca239a0d4a5667305ffd015a2",
-    "scripts/versioning.py": "sha256:16fbf999f8b367901353128685fc074bfd38fcdab3b9301605f6ed07e0a87ffc"
+    "scripts/versioning.py": "sha256:e1c03bf3a00649113c706877454b22cb204e9a6090958eb2c606dcaef2ceb826"
   }
 }
