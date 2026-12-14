@@ -100,3 +100,5 @@ Two answer rules were added after blind grading: base.md's Impact field limited 
 `generate` no longer writes archives or content snapshots; `VERSION.json` lists current hashes only. Old adoption manifests still read: drift compares against current hashes, as before.
 
 Eval method used: old skill snapshot vs new skill, guide served from a local build of the guide branch (links map to the local folder), runners read-only with no network, answers graded blind by a separate model with randomized labels. Grade the same answers twice before trusting a one-point difference.
+
+2026-12-14: the guide's base.md now carries the widened Impact and Approval fields, the unsafe-test and no-invented-roles rules, and real owner names; Skills (08) asks first. SKILL.md section 4 keeps only the length and "supplied, not VERIFIED" rules the guide doesn't state.

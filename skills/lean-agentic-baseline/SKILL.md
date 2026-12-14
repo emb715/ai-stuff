@@ -41,15 +41,9 @@ It reads supported files only: no target code runs, nothing is installed or writ
 - Separate known setup cost from unknown diagnosis cost. Don't guess hours or claim zero upkeep. Unreliable CI needs repair and owner-approved exceptions, not removal of a required boundary.
 - Passing locally isn't passing in CI. Don't widen ignore rules without confirming the test's intended boundary.
 
-## 4. Answer
+## 4. Answer size
 
-Use base.md's decision card with two fields widened:
-- **Impact** is system impact first: what behavior, files or settings change, what stays, what gets blocked or disrupted (for example, merges blocked while a gate is red), and remaining bypasses. Then the gain, from the pillar's value card only.
-- **Approval** is one concrete question the user can answer yes or no, naming the action and its target; at most two blocking questions.
-
-When you reject an unsafe test, say what it would damage if the control were broken. Don't assign roles, permissions or effort the user didn't supply.
-
-The card has a 250-word ceiling that counts everything: headings, lists, citations, the version line. Aim for 120–170 words, one short sentence per field; next actions can share a line. Name only the signals that change the decision, not every signal's state. Facts the user supplied are "supplied", never `VERIFIED`: you didn't observe them. Expand only when the user asks; keep the full assessment for follow-up.
+Use base.md's decision card as written. It has a 250-word ceiling that counts everything: headings, lists, citations, the version line. Aim for 120–170 words, one short sentence per field; next actions can share a line. Name only the signals that change the decision, not every signal's state. Facts the user supplied are "supplied", never `VERIFIED`: you didn't observe them. Expand only when the user asks; keep the full assessment for follow-up.
 
 ## 5. Record an adoption
 
