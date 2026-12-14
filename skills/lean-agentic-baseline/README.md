@@ -23,7 +23,7 @@ Teams want to check or adopt Lean Agentic practices in a repo. The pillars, thei
 The guide is the source of truth. It publishes a versioned digest (`llms.txt`), one Markdown file per pillar with a structured check, a combined `checks.md`, and `base` / `check` / `setup` prompts. This skill loads those and adds what the guide doesn't ship:
 - a read-only inventory script across all 27 pillars;
 - stricter evidence and test-safety rules (actor scope, aggregate counts, disposable negative tests, unknown costs);
-- answer rules for system impact, concrete approval and length;
+- answer-length rules;
 - template adoption and drift tracking in the target repo.
 
 It does not certify security, choose priorities, grant itself authority or prove productivity.
@@ -43,7 +43,7 @@ Paths are relative to this folder. Python 3.10+, no external packages. The guide
 
 ## Outputs / References
 
-- One decision card per pillar, quoting the guide `version` (format from the guide's `base.md`, with Impact and Approval widened here).
+- One decision card per pillar, quoting the guide `version` (format and rules from the guide's `base.md`).
 - Inventory schema v2: `MISSING`, `CONFIGURED`, `FAILED`, `UNKNOWN`; never `VERIFIED`. Applicability starts `UNASSESSED`. Cognitive defense is always `UNKNOWN` (a person runs it).
 - Target-owned `.lean-agentic-baseline/manifest.json` with template and adapted-file hashes; drift results `PASS`, `DRIFT`, `EDITED`, `DRIFT_EDITED`, legacy baseline unknown, missing target/template, stale manifest.
 - Templates: [Tier 0](assets/templates/tier-0/README.md), [Tier 1](assets/templates/tier-1/README.md), [Tier 2](assets/templates/tier-2/README.md), [Tier 3](assets/templates/tier-3/README.md). These keep their v3.2 origin; the guide's full pillar pages hold the current ones.
