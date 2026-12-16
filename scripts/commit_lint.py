@@ -17,6 +17,7 @@ Usage:
   python3 scripts/commit_lint.py --file .git/COMMIT_EDITMSG # commit-msg hook
   python3 scripts/commit_lint.py --range origin/main..HEAD  # every non-merge commit
   python3 scripts/commit_lint.py --pr-body-file body.md     # PR body ("-" reads stdin)
+  python3 scripts/commit_lint.py --strip-pr-body-file body.md  # print the body without attribution
 
 Exit code 0 when all messages pass, 1 otherwise. Standard library only.
 """
@@ -82,6 +83,19 @@ def check_attribution(text: str, patterns=COMMIT_ATTRIBUTION) -> list[str]:
     return problems
 
 
+def strip_attribution(text: str, patterns=PR_ATTRIBUTION) -> str:
+    """Return text without attribution lines, and without a `---` rule left dangling at the end."""
+    kept = [
+        line for line in text.splitlines()
+        if line.startswith("#") or not any(p.search(line.strip()) for p, _ in patterns)
+    ]
+    while kept and kept[-1].strip() in ("", "---"):
+        kept.pop()
+    while kept and not kept[0].strip():
+        kept.pop(0)
+    return "\n".join(kept) + ("\n" if kept and text.endswith("\n") else "")
+
+
 def check_header(header: str) -> list[str]:
     """Return a list of problems with one header line (empty when valid)."""
     if AUTO_RE.match(header):
@@ -138,7 +152,17 @@ def main() -> int:
     group.add_argument("--file", help="check the first line of a commit message file")
     group.add_argument("--range", help="check every non-merge commit in a git range")
     group.add_argument("--pr-body-file", help="check a PR body for attribution ('-' reads stdin)")
+    group.add_argument("--strip-pr-body-file", help="print a PR body with attribution removed ('-' reads stdin)")
     args = parser.parse_args()
+
+    if args.strip_pr_body_file is not None:
+        if args.strip_pr_body_file == "-":
+            body = sys.stdin.read()
+        else:
+            with open(args.strip_pr_body_file, encoding="utf-8") as fh:
+                body = fh.read()
+        sys.stdout.write(strip_attribution(body))
+        return 0
 
     if args.pr_body_file is not None:
         if args.pr_body_file == "-":
