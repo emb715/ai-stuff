@@ -31,6 +31,35 @@ return (
 );
 ```
 
+### Derive `loading` from your library's own signal
+
+`data === undefined` means "loading" only where the library guarantees it, as
+Convex's `useQuery` does (`undefined` while loading, `null` for not found).
+Other libraries return `undefined` on error too, so `data === undefined` would
+show a shimmer forever on a failed request. Use the library's flag:
+
+| Library | `loading` | Not found / error |
+|---|---|---|
+| Convex `useQuery` | `data === undefined` | `data === null` (your query returns `null`) |
+| TanStack Query `useQuery` (v5) | `isPending` | `isError` / `error`; not-found is whatever your query function returns |
+| SWR `useSWR` | `isLoading` | `error` |
+| tRPC (`api.x.useQuery`) | `isPending` (TanStack Query v5 underneath) | `error.data?.code === "NOT_FOUND"` |
+| Plain `fetch` in an effect | your own `status` state | your own `status` state |
+
+```tsx
+// ✗ Shimmers forever when the request fails
+const loading = data === undefined;
+
+// ✓ Loading, error and data are separate states
+const { data, isPending, isError } = useQuery({ queryKey, queryFn });
+const loading = isPending;
+if (isError) return <ErrorState />;
+```
+
+Everything below uses `loading` and assumes errors are handled before the
+render. Where it says `data === undefined` or `data === null`, substitute your
+library's equivalents from this table.
+
 ---
 
 ## Step 1 — Audit what you know before data arrives
@@ -58,12 +87,24 @@ One tiny component. Keep it in the same file or in a shared `ui/` file.
 function Shimmer({ className }: { className?: string }) {
   return (
     <span
-      className={`inline-block rounded bg-muted/40 animate-pulse ${className}`}
+      className={`inline-block rounded bg-muted/40 animate-pulse motion-reduce:animate-none ${className}`}
       aria-hidden="true"
     />
   );
 }
 ```
+
+**Respect reduced motion.** A pulsing placeholder is animation the user did not
+ask for. Stop it when the OS asks for less motion: `motion-reduce:animate-none`
+in Tailwind, or in plain CSS:
+
+```css
+@media (prefers-reduced-motion: reduce) {
+  .shimmer { animation: none; }
+}
+```
+
+The placeholder stays visible as a static block, so layout is unchanged.
 
 For text blocks (article body, generated output), use multiple lines of varying
 width to mimic real text rhythm:
@@ -248,10 +289,11 @@ const loading = data === undefined;
 // Render the full page in both cases — shimmer fills the gaps
 ```
 
-The `null` vs `undefined` distinction matters:
+Keep loading, not-found and error as three separate states. With Convex:
 - `undefined` = query hasn't resolved yet (loading)
 - `null` = query resolved and the record doesn't exist (not found)
 
+With other libraries, use their flags (see the table under Core principle).
 Never conflate them.
 
 ---
@@ -265,7 +307,8 @@ Never conflate them.
 - [ ] No side effects in the render body — use `useEffect` or `useLayoutEffect`
 - [ ] Build passes with `npm run build` (not just `tsc --noEmit` — see below)
 - [ ] `aria-hidden="true"` on all shimmer elements
-- [ ] `null` vs `undefined` distinction preserved throughout
+- [ ] Shimmer animation stops under `prefers-reduced-motion`
+- [ ] `loading` comes from the library's own loading signal; loading, not-found and error stay separate
 
 ---
 

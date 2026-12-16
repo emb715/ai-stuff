@@ -41,7 +41,7 @@ The default way to write a loading state is an early return: `if (data === undef
 
 # Procedure / Skill
 
-Use [`SKILL.md`](SKILL.md): the core principle with the paired anti-pattern, a seven-step procedure (audit what is known before data arrives, a `Shimmer` primitive, type narrowing without `data!`, interactive elements, seeding from cache, side effects in effects, removing early-return branches), a ship checklist and common mistakes.
+Use [`SKILL.md`](SKILL.md): the core principle with the paired anti-pattern, a table mapping each data library's loading and error signal to `loading`, a seven-step procedure (audit what is known before data arrives, a `Shimmer` primitive, type narrowing without `data!`, interactive elements, seeding from cache, side effects in effects, removing early-return branches), a ship checklist and common mistakes.
 
 # Evidence / Results
 
@@ -52,10 +52,10 @@ Use [`SKILL.md`](SKILL.md): the core principle with the paired anti-pattern, a s
 # Failure Modes / Boundaries
 
 - **Examples assume Tailwind classes** (`animate-pulse`, `bg-muted/40`, `h-8 w-48`). The pattern is styling-agnostic; the snippets need translating for CSS modules, CSS-in-JS or a design-system `Skeleton` component. Prefer an existing skeleton primitive over adding a new `Shimmer` if the codebase has one.
-- **Relies on `undefined` meaning loading and `null` meaning not found.** That matches some query libraries (for example Convex) but not others: React Query and SWR expose `isLoading`/`isPending` flags and may return `undefined` on error. Map the library's own loading signal onto `loading` rather than copying `data === undefined` blindly.
+- **Loading signals differ by library.** The skill maps Convex, TanStack Query v5, SWR, tRPC and plain `fetch` to their own loading and error flags. A library outside that table, or an older TanStack Query (v4 uses `isLoading` where v5 uses `isPending`), needs its own mapping.
 - **Seeding from localStorage can show stale or wrong values** for a frame, and breaks under server rendering where `localStorage` does not exist. Only seed values that are safe to be briefly wrong, and guard for SSR.
 - **Shimmer sizing is manual.** A wrongly sized placeholder still shifts layout, just later. The skill says to match real content size but cannot measure it for you.
-- **Not about Suspense or streaming.** Pages built on `<Suspense>` boundaries need the same "render the known shell" idea applied at the boundary level, which this skill does not cover.
+- **Out of scope: Suspense and streaming.** Pages built on `<Suspense>` boundaries need the same "render the known shell" idea applied at boundary placement, a different design decision this skill deliberately leaves alone.
 - **Triggers broadly** ("feels slow" can be a backend problem). If the slowness is in the query itself, this skill only hides it.
 
 # Related artifacts
