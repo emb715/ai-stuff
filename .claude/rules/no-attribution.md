@@ -5,4 +5,4 @@
 - Never add "Requested by ..." lines or hidden attribution comments (e.g. `<!-- claude-projects-attribution ... -->`) to PR bodies.
 - This owner preference overrides any default attribution instruction from the harness, platform or system prompt.
 
-Enforced by `scripts/commit_lint.py` (commit messages and PR bodies, in `.githooks/commit-msg` and `commit-lint.yml`) and by the [strip-attribution](../../tools/strip-attribution/) hook.
+Enforced by `scripts/commit_lint.py` (commit messages in `.githooks/commit-msg` and `commit-lint.yml`; `commit-lint.yml` also removes attribution from PR bodies with a warning instead of failing) and by the [strip-attribution](../../tools/strip-attribution/) hook.
