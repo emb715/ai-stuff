@@ -61,5 +61,6 @@ Optional subdirectories (`references/`, `docs/`, `scripts/`, `commands/`) are al
 | [liteparse](liteparse/) | skill, pdf, parsing, ocr, liteparse, document-processing | validated |
 | [lean-agentic-baseline](lean-agentic-baseline/) | skill, agentic-engineering, process, audit, scorecard, governance | validated |
 | [design-system-first-styles](design-system-first-styles/) | skill, design-system, styles, ui, naming, refactor | validated |
+| [react-loading-skeleton](react-loading-skeleton/) | skill, react, loading-state, skeleton, ux, layout-shift | draft |
 | [issues-to-roadmap](issues-to-roadmap/) | skill, planning, issues, tracker, roadmap, github | validated |
 | [ai-stuff-artifact-router](ai-stuff-artifact-router/) | skill, routing, meta, discovery, playbooks | validated |

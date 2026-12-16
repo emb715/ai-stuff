@@ -71,6 +71,7 @@ This table is a snapshot. The filesystem is authoritative — `ls` the content d
 | [skill-authoring](skills/skill-authoring/) | Create and maintain agent skills for libraries/frameworks/tools; structure, token efficiency, coverage | draft |
 | [change-impact-diagram](skills/change-impact-diagram/) | Diagram how a code change impacts the system and its primitives; four mermaid diagram types, three output modes | validated |
 | [design-system-first-styles](skills/design-system-first-styles/) | Write UI styles as a design system — name things not places, find the existing pattern first, reach for the highest layer; CSS, utility classes, CSS-in-JS, native toolkits | validated |
+| [react-loading-skeleton](skills/react-loading-skeleton/) | Loading states for data-fetching React pages as an optimistic shell: render what is known, shimmer only the unknown, zero layout shift | draft |
 | [liteparse](skills/liteparse/) | Parse PDFs and other documents locally with lit — fast spatial text parsing with bounding boxes, OCR (Tesseract bundled), page screenshots, text/markdown/JSON output | validated |
 | [lean-agentic-baseline](skills/lean-agentic-baseline/) | Check or set up a repo's AI-engineering practices against the 27 Lean Agentic pillars, using the guide's published prompts; inventory, bounded adoption, drift checks | validated |
 | [issues-to-roadmap](skills/issues-to-roadmap/) | Turn a planning session into agent-ready issues in a tracker, then group them upward into milestones, a project and a roadmap proposal | validated |
