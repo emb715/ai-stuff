@@ -1,16 +1,15 @@
 ---
-title: "react-loading-skeleton"
+title: "skeleton-shell"
 status: draft
 confidence: medium
 last_tested: 2026-04-20
 scope: personal
 tooling:
   - "agnostic/any-LLM"
-  - "react"
-  - "typescript"
+  - "any-ui-framework"
+  - "react (reference)"
 tags:
   - skill
-  - react
   - loading-state
   - skeleton
   - ux
@@ -20,7 +19,7 @@ owner: "@emb715"
 
 # Purpose
 
-Makes an agent build loading states for data-fetching React pages as an "optimistic shell": render everything already known on the first frame, fill only the unknown values with shimmer placeholders sized like the real content, and keep one UI for both states so nothing shifts when data arrives.
+Makes an agent build loading states for data-fetching screens, in any UI framework, as a "skeleton shell": render everything already known on the first frame, fill only the unknown values with shimmer placeholders sized like the real content, and keep one UI for both states so nothing shifts when data arrives.
 
 # Context / Problem
 
@@ -28,7 +27,7 @@ The default way to write a loading state is an early return: `if (data === undef
 
 # Scope / When to use
 
-- Adding or fixing a loading state on a React page or component that fetches async data (Convex, REST, SWR, React Query, tRPC or similar).
+- Adding or fixing a loading state on any screen that fetches data before rendering: web, mobile or desktop, any UI framework.
 - When a page "feels slow", shows layout shift on load, or flashes empty content.
 - When a component returns a separate skeleton early while its data is `undefined`.
 - Writing a new page that fetches data before rendering.
@@ -41,7 +40,9 @@ The default way to write a loading state is an early return: `if (data === undef
 
 # Procedure / Skill
 
-Use [`SKILL.md`](SKILL.md): the core principle with the paired anti-pattern, a table mapping each data library's loading and error signal to `loading`, a seven-step procedure (audit what is known before data arrives, a `Shimmer` primitive, type narrowing without `data!`, interactive elements, seeding from cache, side effects in effects, removing early-return branches), a ship checklist and common mistakes.
+Use [`SKILL.md`](SKILL.md): the framework-free core. The principle with its anti-pattern in pseudocode, then six steps (derive `loading` from the data layer's own signal, audit what is known before data arrives, one placeholder primitive sized like real content with reduced motion and assistive tech handled, controls that render immediately, seeding from cache, removing the early-return branch) and a checklist.
+
+Framework specifics are in `references/`, loaded only for a matching screen. Only [`references/react.md`](references/react.md) exists: the React pattern, a table mapping Convex, TanStack Query, SWR, tRPC and `fetch` loading flags, a Tailwind `Shimmer`, TypeScript narrowing, effects under StrictMode, and React-specific mistakes.
 
 # Evidence / Results
 
@@ -51,8 +52,9 @@ Use [`SKILL.md`](SKILL.md): the core principle with the paired anti-pattern, a t
 
 # Failure Modes / Boundaries
 
-- **Examples assume Tailwind classes** (`animate-pulse`, `bg-muted/40`, `h-8 w-48`). The pattern is styling-agnostic; the snippets need translating for CSS modules, CSS-in-JS or a design-system `Skeleton` component. Prefer an existing skeleton primitive over adding a new `Shimmer` if the codebase has one.
-- **Loading signals differ by library.** The skill maps Convex, TanStack Query v5, SWR, tRPC and plain `fetch` to their own loading and error flags. A library outside that table, or an older TanStack Query (v4 uses `isLoading` where v5 uses `isPending`), needs its own mapping.
+- **Only React has a reference.** Other frameworks get the core steps and nothing framework-specific; no reference is written for a framework until the skill has been used in it. SwiftUI, for example, has its own idiom (`.redacted(reason: .placeholder)`) that can't be inferred from React.
+- **React examples assume Tailwind classes** (`animate-pulse`, `bg-muted/40`, `h-8 w-48`). The pattern is styling-agnostic; the snippets need translating for CSS modules, CSS-in-JS or a design-system `Skeleton` component. Prefer an existing skeleton primitive over adding a new `Shimmer` if the codebase has one.
+- **Loading signals differ by library.** The React reference maps Convex, TanStack Query v5, SWR, tRPC and plain `fetch` to their own loading and error flags. A library outside that table, or an older TanStack Query (v4 uses `isLoading` where v5 uses `isPending`), needs its own mapping.
 - **Seeding from localStorage can show stale or wrong values** for a frame, and breaks under server rendering where `localStorage` does not exist. Only seed values that are safe to be briefly wrong, and guard for SSR.
 - **Shimmer sizing is manual.** A wrongly sized placeholder still shifts layout, just later. The skill says to match real content size but cannot measure it for you.
 - **Out of scope: Suspense and streaming.** Pages built on `<Suspense>` boundaries need the same "render the known shell" idea applied at boundary placement, a different design decision this skill deliberately leaves alone.
@@ -60,6 +62,6 @@ Use [`SKILL.md`](SKILL.md): the core principle with the paired anti-pattern, a t
 
 # Related artifacts
 
-- [`skills/design-system-first-styles/`](../design-system-first-styles/): reuse an existing skeleton or placeholder component before adding a new `Shimmer`.
+- [`skills/design-system-first-styles/`](../design-system-first-styles/): reuse an existing skeleton or placeholder component before adding a new one.
 - [`skills/skill-authoring/`](../skill-authoring/): the authoring rules this copy was checked against.
 - [`_meta/framebook/write-skill/`](../../_meta/framebook/write-skill/): the evaluation needed to promote it to `validated`.
