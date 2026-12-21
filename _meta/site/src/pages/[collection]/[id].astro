@@ -3,6 +3,7 @@ import Base from '../../layouts/Base.astro';
 import { getCollection, render, type CollectionEntry } from 'astro:content';
 import { experimental_AstroContainer } from 'astro/container';
 import { rewriteHtmlLinks, repoPathOf } from '../../utils/rewrite-links.mjs';
+import { hasExplainer } from '../../utils/explainers.mjs';
 
 const rawBase = import.meta.env.BASE_URL;
 const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
@@ -29,6 +30,7 @@ interface Props {
 
 const { entry, collectionName } = Astro.props;
 const { Content } = await render(entry);
+const explainer = hasExplainer(collectionName, entry.id);
 
 // Render Content to HTML string, then rewrite relative links with base path
 const container = await experimental_AstroContainer.create();
@@ -69,6 +71,12 @@ const fmtDate = (d: any): string => {
         <a href={`${base}${collectionName}/${entry.id}/${collectionName === 'prompts' ? 'prompt' : collectionName === 'playbooks' ? 'playbook' : collectionName === 'skills' ? 'SKILL' : 'system-prompt'}`}>
           View the {collectionName === 'prompts' ? 'prompt' : collectionName === 'playbooks' ? 'playbook' : collectionName === 'skills' ? 'SKILL' : 'system-prompt'} file &rarr;
         </a>
+      </p>
+    )}
+
+    {explainer && (
+      <p class="consumable-link-block">
+        <a href={`${base}${collectionName}/${entry.id}/explainer.html`}>Open the explainer &rarr;</a>
       </p>
     )}
 
