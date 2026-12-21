@@ -1,6 +1,6 @@
 ---
 name: ai-stuff-artifact-router
-description: "Picks the right ai-stuff playbook or prompt for the work at hand and surfaces it on confirmation. Activates when none is named and the user has any of these: a topic or rough idea to shape; more options than they can choose between; a request, feature or tracked issue to turn into specs or a phased plan; a planning doc with gaps that has to become implementation-ready; a validated plan that needs building; a multi-platform installer CLI to ship; a diff to tear apart before merging; a doc to verify a codebase actually implements; a repo whose docs may have drifted from its source; a release candidate to sign off against acceptance criteria; a running build to verify against its acceptance criteria; a production system broken by a shipped change; work just finished, or an outage or incident that is over, that they want lessons or durable knowledge from; or an existing repo, template, package or document they want checked and fixed before sharing, releasing, handing off or open-sourcing it. Also activates on \"which playbook\", \"how do I do this here\", and \"what's the right way to start this\". Stays silent when the user already named the artifact to use, when the work is a vault lifecycle operation (promote, deprecate, lint, audit, archive, save an artifact), when the task is to author a skill or prompt rather than use one, when a settled plan is being stood up in a tracker, and when nothing in the vault covers the task."
+description: "Picks the right ai-stuff playbook or prompt for the work at hand and surfaces it on confirmation. Activates when none is named and the user has any of these: a topic or rough idea to shape; more options than they can choose between; a request, feature or tracked issue to turn into specs or a phased plan; a planning doc with gaps that has to become implementation-ready; a validated plan that needs building; a multi-platform installer CLI to ship; a UI feature or screen to build and settle on mock data before its backend; a diff to tear apart before merging; a doc to verify a codebase actually implements; a repo whose docs may have drifted from its source; a release candidate to sign off against acceptance criteria; a running build to verify against its acceptance criteria; a production system broken by a shipped change; work just finished, or an outage or incident that is over, that they want lessons or durable knowledge from; or an existing repo, template, package or document they want checked and fixed before sharing, releasing, handing off or open-sourcing it. Also activates on \"which playbook\", \"how do I do this here\", and \"what's the right way to start this\". Stays silent when the user already named the artifact to use, when the work is a vault lifecycle operation (promote, deprecate, lint, audit, archive, save an artifact), when the task is to author a skill or prompt rather than use one, when a settled plan is being stood up in a tracker, and when nothing in the vault covers the task."
 ---
 
 # artifact-router
@@ -65,15 +65,16 @@ Each row is one fact you can check against the user's own words: something they 
 | 16 | They have a tracked issue big enough for several stories and want specs | `playbooks/issue-to-ready-specs/` |
 | 17 | They need a multi-platform installer CLI shipped | `playbooks/agent-installer/` |
 | 18 | They have an idea or proof of concept worth 3+ stories and want it released | `playbooks/build-to-release/` |
-| 19 | They have one feature or change request to plan | One implementer in one session: `playbooks/quick-spec/`. A fleet in parallel: `playbooks/raa/`, then `playbooks/implementation-orchestration/`. Not stated: ask which |
-| 20 | They have several existing options and no clear winner | `playbooks/decision-making/` (then `playbooks/product-brief/` if they want a brief: a sequence) |
-| 21 | They have a rough idea to shape into a brief | `playbooks/product-brief/` |
-| 22 | They have a topic and want many ideas generated | `playbooks/brainstorming/` |
-| 23 | Work or an incident is over, and they want lessons or durable knowledge from it | A body of work, or lessons with owned actions: `playbooks/retrospective/`. One session's decisions and dead ends: `prompts/knowledge-extraction/`. Unclear: surface both |
-| 24 | The intent or the object is missing | Ask for it (step 0) |
-| 25 | None of the above | Decline. Name an artifact only if **Covered elsewhere** lists the task shape |
+| 19 | They want a UI feature or screen built and settled on mock data, with the person clicking through a demo, before its backend is built | `playbooks/sketch-to-ship-feature/` |
+| 20 | They have one feature or change request to plan | One implementer in one session: `playbooks/quick-spec/`. A fleet in parallel: `playbooks/raa/`, then `playbooks/implementation-orchestration/`. Not stated: ask which |
+| 21 | They have several existing options and no clear winner | `playbooks/decision-making/` (then `playbooks/product-brief/` if they want a brief: a sequence) |
+| 22 | They have a rough idea to shape into a brief | `playbooks/product-brief/` |
+| 23 | They have a topic and want many ideas generated | `playbooks/brainstorming/` |
+| 24 | Work or an incident is over, and they want lessons or durable knowledge from it | A body of work, or lessons with owned actions: `playbooks/retrospective/`. One session's decisions and dead ends: `prompts/knowledge-extraction/`. Unclear: surface both |
+| 25 | The intent or the object is missing | Ask for it (step 0) |
+| 26 | None of the above | Decline. Name an artifact only if **Covered elsewhere** lists the task shape |
 
-Order matters where two facts can both be true. Row 4 before row 23: an incident still affecting users is a response, not a retro. Rows 5 and 6 split on whether they want fixes. Rows 13 and 14 split on whether the decisions are settled. A row's wording is a check, not a keyword: "tear apart this branch" is row 7 although it never says "review".
+Order matters where two facts can both be true. Row 4 before row 24: an incident still affecting users is a response, not a retro. Rows 5 and 6 split on whether they want fixes. Rows 13 and 14 split on whether the decisions are settled. Row 19 before row 20: a UI feature the person wants to see on mock data first is demo-first work, not a spec to write. A row's wording is a check, not a keyword: "tear apart this branch" is row 7 although it never says "review".
 
 ### Intent categories
 
@@ -100,7 +101,7 @@ Apply in order. Stop at the first step that leaves one candidate.
 4. **Containment.** If one candidate embeds another (see Chains), and the task's exit is the container's exit, route to the container and name the embedded playbook as its phase. Do not route to a sub-playbook that the right chain already runs.
 5. **Final tiebreak — unconditional.** If two or more candidates survive steps 1-4, surface all of them with one disambiguating sentence each, taken from their `When to use`, and let the user pick. Never pick silently.
 
-**Status is not a fit criterion.** The vault has zero `vetted` playbooks and 11 of 15 are `draft`, so lifecycle state cannot discriminate on most routes, and where it can it is measuring maturity, not fit. Preferring a `validated` playbook over a `draft` one actively misroutes when the `draft` playbook is the one that matches the entry — the `validated` candidate is often a *phase* of the `draft` one. Report status alongside the route as a caveat ("status `draft` — confirm preconditions before starting"), never as a reason for the route.
+**Status is not a fit criterion.** The vault has zero `vetted` playbooks and 12 of 16 are `draft`, so lifecycle state cannot discriminate on most routes, and where it can it is measuring maturity, not fit. Preferring a `validated` playbook over a `draft` one actively misroutes when the `draft` playbook is the one that matches the entry — the `validated` candidate is often a *phase* of the `draft` one. Report status alongside the route as a caveat ("status `draft` — confirm preconditions before starting"), never as a reason for the route.
 
 ## Manifest
 
@@ -118,6 +119,7 @@ Indexed by `Entry` (what the user must already have) and `Exit` (what the playbo
 | `playbooks/issue-to-pr/` | `implement` | an existing tracked issue, well-scoped | a merged PR (gated or continuous mode) | draft |
 | `playbooks/build-to-release/` | `implement` | an idea or proof-of-concept, work worth 3+ stories | a released implementation, through 13 gated phases | draft |
 | `playbooks/agent-installer/` | `implement` | a requirement to ship a multi-platform installer CLI | an installer with TUI and CI mode, idempotent, config-driven | draft |
+| `playbooks/sketch-to-ship-feature/` | `implement` | one UI feature, an app with the sketch-to-ship mock layer and checks, and a person to review the demo | a feature settled on mock data, a frozen contract, the backend built to it, flows green on mocks and on the real backend | draft |
 | `playbooks/acceptance-verification/` | `review` | a running build (URL or build ID plus commit) **and** its acceptance criteria | a per-criterion evidence ledger and a tri-state verdict (VERIFIED, WITH_CONDITIONS, NOT_VERIFIED) | draft |
 | `playbooks/adversarial-code-review/` | `review` | a git diff, and a finite list of claims or acceptance criteria | ≥3 categorised findings plus a fix menu | validated |
 | `playbooks/readiness-cycle/` | `release` | an existing artifact and a readiness question | a verified-ready verdict or a fix plan, looped until ship | draft |

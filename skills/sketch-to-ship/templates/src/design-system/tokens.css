@@ -1,0 +1,41 @@
+/* Stand-in for the design system's stylesheet: tokens and the few classes
+   the stub components use. Hex values are allowed here and only here. */
+:root {
+  --ds-bg: #ffffff;
+  --ds-fg: #1a1a1a;
+  --ds-muted: #6b6b6b;
+  --ds-surface: #f4f4f5;
+  --ds-border: #d4d4d8;
+  --ds-danger: #b42318;
+  --ds-space: 8px;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ds-bg: #111113;
+    --ds-fg: #ededed;
+    --ds-muted: #a1a1aa;
+    --ds-surface: #1c1c1f;
+    --ds-border: #3f3f46;
+    --ds-danger: #f97066;
+  }
+}
+body { margin: 0; background: var(--ds-bg); color: var(--ds-fg); font: 14px/1.4 system-ui, sans-serif; }
+main { padding: calc(var(--ds-space) * 2); }
+.ds-card { border: 1px solid var(--ds-border); border-radius: 8px; padding: var(--ds-space); background: var(--ds-surface); display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.ds-truncate { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ds-mono { font-family: ui-monospace, monospace; }
+.ds-skeleton { display: block; height: 1em; border-radius: 4px; background: var(--ds-border); }
+.ds-skeleton--sm { width: min(4em, 100%); } .ds-skeleton--md { width: min(10em, 100%); } .ds-skeleton--lg { width: min(16em, 100%); } .ds-skeleton--full { width: 100%; }
+.ds-field { display: grid; gap: 2px; }
+.ds-field__error { color: var(--ds-danger); }
+.ds-dialog-backdrop { position: fixed; inset: 0; display: grid; place-items: center; background: rgb(0 0 0 / 0.4); }
+.ds-dialog { background: var(--ds-bg); padding: calc(var(--ds-space) * 2); border-radius: 8px; width: min(28rem, 90vw); }
+.ds-toaster { position: fixed; bottom: var(--ds-space); right: var(--ds-space); display: grid; gap: 4px; max-width: 90vw; }
+.ds-toast { background: var(--ds-fg); color: var(--ds-bg); padding: var(--ds-space); border-radius: 6px; overflow-wrap: anywhere; }
+.screen, .list, dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--ds-space); }
+.list { list-style: none; padding: 0; }
+.app-header { display: flex; justify-content: space-between; padding: var(--ds-space) calc(var(--ds-space) * 2); border-bottom: 1px solid var(--ds-border); }
+.screen__header, .screen__actions, .screen__filters { display: flex; flex-wrap: wrap; gap: var(--ds-space); align-items: end; justify-content: space-between; }
+dd { margin: 0 0 4px; min-width: 0; }
+.demo-toolbar { position: fixed; top: 0; right: 0; display: flex; flex-wrap: wrap; gap: 6px; font-size: 12px; padding: 4px; background: var(--ds-surface); border: 1px solid var(--ds-border); }

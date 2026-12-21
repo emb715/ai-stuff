@@ -101,12 +101,14 @@ All artifact paths below are relative to the repo root (https://github.com/emb71
 | Generate ready-to-paste prompts from a plan doc or session context | `skills/prompt-factory/` | skill | `SKILL.md` |
 | Author a new skill for a library, framework, or tool | `skills/skill-authoring/` | skill | `SKILL.md` |
 | Diagram a code change's impact across the system and its primitives | `skills/change-impact-diagram/` | skill | `SKILL.md` |
+| Build a UI feature demo-first on mock data in one app, gate, then the backend | `skills/sketch-to-ship/` | skill | `SKILL.md` |
 | Run an interactive brainstorming session (61 techniques, 10 categories) | `playbooks/brainstorming/` | playbook | `playbook.md` |
 | Take N options and produce a ranked shortlist with rationale (multi-criteria) | `playbooks/decision-making/` | playbook | `playbook.md` |
 | Turn a rough idea or brainstorm output into a structured product brief | `playbooks/product-brief/` | playbook | `playbook.md` |
 | Route a raw request to the correct planning artifact (spec vs plan paradigm) | `skills/ai-stuff-artifact-router/` (replaces the deprecated `playbooks/request-triage/`) | skill | `SKILL.md` |
 | Turn a GitHub issue into implementation-ready specs (PRD + N specs) | `playbooks/issue-to-ready-specs/` | playbook | `playbook.md` |
 | Create one implementation-ready spec via discovery + code investigation | `playbooks/quick-spec/` | playbook | `playbook.md` |
+| Take one UI feature from idea to shipped, demo-first, with a sign-off gate | `playbooks/sketch-to-ship-feature/` | playbook | `playbook.md` |
 | Research, Analyze, Assess a feature request → validated file-scoped plan | `playbooks/raa/` | playbook | `playbook.md` |
 | Execute a validated plan across a fleet → committed, reviewed, CI-green branch | `playbooks/implementation-orchestration/` | playbook | `playbook.md` |
 | Chain a GitHub issue to a merged PR (gated or continuous mode) | `playbooks/issue-to-pr/` | playbook | `playbook.md` |

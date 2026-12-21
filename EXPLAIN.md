@@ -100,6 +100,10 @@ Chains issue-to-ready-specs → raa → implementation-orchestration into one fu
 
 Takes an existing artifact (template, repo, package) from "is it ready to share?" to "verified ready or blocked with a fix plan." Chains raa → implementation-orchestration → review-release-candidate. Loops until the verifier says ship, or you explicitly defer the remaining gaps. Use before open-sourcing or releasing anything.
 
+#### [sketch-to-ship-feature](playbooks/sketch-to-ship-feature/) — `draft`
+
+Takes one UI feature demo-first: explore in labs, spec, draft a zod contract, build the screen on mock data, iterate live with the person on localhost, pass a gate that freezes the contract, then build the backend and prove the same flows against it. Runs the sketch-to-ship skill. Use when the person wants to see and change a screen before its backend exists.
+
 #### [request-triage](playbooks/request-triage/) — `deprecated`, superseded by [ai-stuff-artifact-router](skills/ai-stuff-artifact-router/)
 
 Routes a raw request to the correct planning artifact. Two paradigms: spec (quick-spec, issue-to-ready-specs) or plan (raa, build-to-release). Does not execute — only routes. Use when a request arrives and you don't know which playbook to run.
@@ -131,6 +135,10 @@ Process for turning any library, framework, or tool into a well-structured agent
 ### [change-impact-diagram](skills/change-impact-diagram/) — `validated`
 
 Diagrams how a code change impacts the system and its primitives. Four diagram types — system map, decision graph, state map, endpoint interaction — rendered in mermaid + tables. Three output modes: PR description (recap), repo markdown (plan), chat message (chat). Use when you need to communicate what a change touches.
+
+### [sketch-to-ship](skills/sketch-to-ship/) — `draft`
+
+Builds product UI demo-first in one app: the demo and the product share every screen and differ only in where `/api` answers come from (MSW) plus a small effects port. Covers the layered architecture with lint boundaries, a zod contract with backend notes, sketch vs server-honest mocks, three scenario axes (data, network, persona), the sign-off gate, and Playwright checks for layout, clicks, a11y, flows, contract and visuals. React templates included. Use for a new screen you want settled before the backend, or to retire a drifting separate demo app.
 
 ---
 
@@ -164,6 +172,7 @@ brainstorming → decision-making → product-brief → quick-spec / issue-to-re
 
 Entry points by situation:
 - **New feature, no plan yet:** brainstorming → product-brief → quick-spec
+- **New UI feature, see it before the backend:** sketch-to-ship-feature
 - **GitHub issue, need specs:** issue-to-ready-specs
 - **Plan exists, not ready to build:** loop-prd-readiness
 - **Build done, does it match the doc?:** loop-implementation-readiness
