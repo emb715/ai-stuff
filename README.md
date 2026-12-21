@@ -61,6 +61,7 @@ This table is a snapshot. The filesystem is authoritative — `ls` the content d
 | [issue-to-pr](playbooks/issue-to-pr/) | Chain issue-to-ready-specs → raa → implementation-orchestration into a full-cycle issue→merged PR flow | draft |
 | [raa](playbooks/raa/) | Research, Analyze, Assess: turn a feature/change request into a validated file-scoped implementation-ready plan | draft |
 | [readiness-cycle](playbooks/readiness-cycle/) | Cycle an artifact from "ready to share?" to verified-ready or blocked-with-fix-plan; loops until ship | draft |
+| [sketch-to-ship-feature](playbooks/sketch-to-ship-feature/) | Take one UI feature demo-first: explore, iterate live on mock data with the person, gate with a frozen contract, then build and prove the backend | draft |
 | [request-triage](playbooks/request-triage/) | Route a raw request to the correct planning artifact (spec vs plan paradigm); does not execute. Superseded by the artifact router | deprecated |
 
 ### Skills
@@ -71,6 +72,7 @@ This table is a snapshot. The filesystem is authoritative — `ls` the content d
 | [skill-authoring](skills/skill-authoring/) | Create and maintain agent skills for libraries/frameworks/tools; structure, token efficiency, coverage | draft |
 | [change-impact-diagram](skills/change-impact-diagram/) | Diagram how a code change impacts the system and its primitives; four mermaid diagram types, three output modes | validated |
 | [design-system-first-styles](skills/design-system-first-styles/) | Write UI styles as a design system — name things not places, find the existing pattern first, reach for the highest layer; CSS, utility classes, CSS-in-JS, native toolkits | validated |
+| [sketch-to-ship](skills/sketch-to-ship/) | Build product UI demo-first in one app: settle every screen and state on mock data (network mocks, schema contract, three scenario axes), gate, then build the backend; maps onto the repo's own libraries, React reference templates and checks included | draft |
 | [skeleton-shell](skills/skeleton-shell/) | Loading states for data-fetching screens in any UI framework: render what is known, placeholder only the unknown, zero layout shift; React reference included | draft |
 | [liteparse](skills/liteparse/) | Parse PDFs and other documents locally with lit — fast spatial text parsing with bounding boxes, OCR (Tesseract bundled), page screenshots, text/markdown/JSON output | validated |
 | [lean-agentic-baseline](skills/lean-agentic-baseline/) | Check or set up a repo's AI-engineering practices against the 27 Lean Agentic pillars, using the guide's published prompts; inventory, bounded adoption, drift checks | validated |

@@ -85,6 +85,17 @@ Interpretation:
 - Minimum structure is three files (`README.md`, consumable file, `humans.md`).
 - Additional files/folders are allowed when needed (for example `commands/`, `templates/`, `refs/`, assets).
 
+### Optional explainer (`explainer.html`)
+
+An artifact folder may hold one `explainer.html`: a single, self-contained HTML page that walks a person through the artifact visually (what it is for, how its parts fit, how to use it). It is for people, like `humans.md`, and is never loaded as agent context.
+
+- One file, no build step, no local assets. Inline CSS and JS; external fonts are fine.
+- The artifact files stay the source of truth. When the artifact changes, update or delete the explainer in the same PR.
+- No PR numbers, branch names or session links: it must stay true after merge.
+- The consumable file does not mention it (same rule as `humans.md`). Link it from `README.md`.
+- One explainer can cover related artifacts (a skill and the playbook that runs it). Keep it in one folder and link it from the other's README.
+- The site serves it at `<collection>/<artifact>/explainer.html`, links it from the artifact page and lists it under `/explainers`.
+
 ### External Artifact Variant
 
 Artifacts whose canonical consumable form lives outside this repo use a modified structure:
