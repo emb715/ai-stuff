@@ -480,6 +480,12 @@ main:has(> .explainer-frame) {
   font-size: 0.875rem;
 }
 
+main:has(> .explainer-frame) .explainer-bar {
+  max-width: none;
+  padding-inline: max(1.5rem, calc((100% - var(--nav-width)) / 2 + 1.5rem));
+  border-bottom: 1px solid var(--border);
+}
+
 .explainer-bar a { color: var(--text-dim); text-decoration: none; }
 .explainer-bar a:hover { color: var(--link); }
 .explainer-actions { display: flex; align-items: center; gap: 1rem; }
@@ -490,6 +496,5 @@ main:has(> .explainer-frame) {
   width: 100%;
   min-height: 80vh;
   border: 0;
-  border-top: 1px solid var(--border);
   background: var(--bg);
 }

@@ -30,7 +30,7 @@ const rawUrl = `${artifactUrl}/explainer/source.html`;
       <a href={artifactUrl} class="explainer-close" aria-label={`Close explainer, back to ${artifactTitle}`}>&times;</a>
     </span>
   </div>
-  <iframe id="explainer-frame" class="explainer-frame" src={rawUrl} title={title} loading="eager"></iframe>
+  <iframe id="explainer-frame" class="explainer-frame" src={rawUrl} title={title} loading="eager" scrolling="no"></iframe>
   <script is:inline>
     (() => {
       const frame = document.getElementById('explainer-frame');
@@ -41,6 +41,9 @@ const rawUrl = `${artifactUrl}/explainer/source.html`;
       frame.addEventListener('load', () => {
         const doc = frame.contentDocument;
         if (!doc) return;
+        // The page scrolls, never the frame: a frame that can scroll even 1px
+        // captures wheel and trackpad gestures and the page feels double-scrolled.
+        doc.documentElement.style.overflow = 'hidden';
         fit();
         new ResizeObserver(fit).observe(doc.body);
         // In-page links (#section) scroll this page to the target, below the sticky header.
