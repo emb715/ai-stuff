@@ -40,7 +40,7 @@ Teams that want to see a feature before building its backend usually keep a sepa
 
 - The feature idea, or HTML designs to start from.
 - An existing design system (package or folder). The skill adds components to it, it does not replace it.
-- The app's stack. Code templates are React + TanStack Router and Query + zod + MSW + Playwright; other stacks get the architecture and rules only.
+- Nothing about libraries. The agent reads the repo and maps each role the skill needs (query layer, schema library, network mock, browser test runner, linter, build flag) to what the repo already uses, proposing a choice only for an empty role (`references/stack.md`). The templates are one worked implementation: React, TanStack Router and Query, zod, MSW, Playwright.
 
 # Procedure / Skill
 
@@ -63,7 +63,7 @@ Use [`SKILL.md`](SKILL.md): rules, the nine-step lifecycle, the gate checklist, 
 
 # Failure Modes / Boundaries
 
-- **React only for code.** Other frameworks get the architecture, rules and gate, not templates.
+- **One worked implementation.** Only React has templates. On other stacks the agent maps roles and ports the templates by what each file does; that path is described, not tested.
 - **The full matrix grows fast.** `axes` mode (one axis at a time) is the default; `full` mode (every combination) is for nightly runs.
 - **Mocks can still lie.** The server-honest rule, `backend` notes and real-mode flows reduce it; they don't remove it. A behaviour the server can't match is found at step 8 at the latest.
 - **Visual baselines are OS- and font-sensitive.** Take them in the CI image.

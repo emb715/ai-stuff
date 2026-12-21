@@ -3,6 +3,10 @@
 Load when deciding where code goes, reviewing a boundary, or explaining why
 the demo and the product are one app.
 
+> Library names below (zod, MSW, TanStack Query, Playwright, ESLint) are the
+> reference implementation's. Map each to the repo's own choice with
+> `stack.md`; the rules hold for any library that fills the role.
+
 ## Layers
 
 Dependencies point down only. A layer never imports a layer above it.
@@ -10,10 +14,10 @@ Dependencies point down only. A layer never imports a layer above it.
 | # | Layer | Holds | May import |
 |---|---|---|---|
 | 1 | Design system | Tokens, primitives, state patterns: skeleton, empty, error, not found, forbidden | nothing from the app |
-| 2 | Contract | Zod schemas per endpoint (request, response, field errors), inferred types, error kinds, permissions, the typed client | zod |
+| 2 | Contract | Runtime schemas per endpoint (request, response, field errors), inferred types, error kinds, permissions, the typed client | the schema library only |
 | 3 | Features | Screens, their query options, mutations and invalidation | 1, 2, and the app's ports |
 | 4 | App | Router, layout, transport config (base URL, credentials, QueryClient retry defaults), auth state from `GET /api/me`, the effects port | 1, 2, 3 |
-| 5 | Mock layer (demo entry only) | MSW handlers, in-memory db, seeds, scenarios, clock, toolbar, "demo data" marker, labs routes | 1, 2, 4, labs |
+| 5 | Mock layer (demo entry only) | Network mock handlers, in-memory db, seeds, scenarios, clock, toolbar, "demo data" marker, labs routes | 1, 2, 4, labs |
 | 6 | Backend | The real server | the contract, as its spec |
 
 The backend is not needed to build, review or sign off a screen.

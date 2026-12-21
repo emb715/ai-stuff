@@ -5,16 +5,20 @@ scenario, or deciding whether something belongs in labs.
 
 Files: `templates/src/mocks/` and `templates/src/labs/`.
 
-## MSW per mode
+> Library names below (zod, MSW, TanStack Query, Playwright, ESLint) are the
+> reference implementation's. Map each to the repo's own choice with
+> `stack.md`; the rules hold for any library that fills the role.
+
+## Network mock per mode
 
 | Mode | What answers `/api` | How it starts |
 |---|---|---|
-| Demo (`npm run demo`, `VITE_DEMO=true`) | MSW service worker in the browser | `startDemo()` before the first render |
+| Demo (`npm run demo`, `VITE_DEMO=true`) | The network mock in the browser (MSW service worker in the reference) | `startDemo()` before the first render |
 | Product (`npm run dev`, `vite build`) | The real server | no mock code in the bundle |
 | Checks, mock mode | The demo | Playwright starts `npm run demo` |
 | Checks, real mode | The product on a seeded backend | you start both |
 
-The worker script is served by MSW's Vite plugin in `worker-only` mode,
+In the reference, the worker script is served by MSW's Vite plugin in `worker-only` mode,
 added only when `VITE_DEMO=true`. No `public/mockServiceWorker.js` is
 committed, so the product build has no worker file. A demo build (for a
 preview deploy) emits it next to the bundle.

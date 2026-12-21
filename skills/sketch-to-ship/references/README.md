@@ -15,10 +15,11 @@ owner: "@emb715"
 
 ## Scope
 
-Eight references: architecture, contract, mocking, live iteration, gate, checks, adopting an existing two-app setup, and a React stack recipe.
+Nine references: fitting the stack, architecture, contract, mocking, live iteration, gate, checks, adopting an existing two-app setup, and a React stack recipe.
 
 ## Procedure / Steps
 
+- [stack.md](stack.md): the roles the skill needs (query layer, schema library, network mock, test runner, ...), what each must provide, how to map them to the repo's stack and choose for empty ones.
 - [architecture.md](architecture.md): layers and dependency direction, effects port, lint boundaries, anti-patterns, why one app beat two apps and shared adapters, costs, future work, origin.
 - [contract.md](contract.md): zod contract, typed client, error kinds, `backend` notes, permissions, draft vs frozen.
 - [mocking.md](mocking.md): MSW per mode, handler wrapper, sketch vs server-honest mocks, query helper, in-memory db, seeds, the three scenario axes, clock, toolbar, HMR.
@@ -37,4 +38,4 @@ The templates these references describe were type-checked, linted, built and run
 ## Failure Modes / Boundaries
 
 - Library APIs drift. `stack-react.md` names the versions checked; re-run the templates' checks before trusting newer ones.
-- Only React has a stack recipe. Other frameworks get the architecture and the rules, not code.
+- Only React has a worked implementation. Other stacks map the roles in `stack.md` and port the templates by what each file does.

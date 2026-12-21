@@ -12,8 +12,8 @@ then build the backend.
 The demo and the product are **the same app with the same screens**. They
 differ in two places only:
 
-1. Where `/api` answers come from: Mock Service Worker in the demo, the real
-   server in the product.
+1. Where `/api` answers come from: a network-level mock in the demo, the
+   real server in the product.
 2. One small injected **effects port** for effects that never reach `/api`
    (OAuth redirects, third-party installs, checkout, new windows, clipboard,
    email links). The product does them; the demo shows a toast saying what
@@ -21,14 +21,24 @@ differ in two places only:
 
 There is no `if (demo)` anywhere in a screen.
 
+## Fit it to the repo first
+
+The skill prescribes roles, not libraries: a design system, a query layer,
+a schema library for the contract, a network-level mock, a browser test
+runner, a linter, a build flag. Before writing code, read the repo and map
+each role to what it already uses. Propose a library only for an empty role,
+tell the person the choice, and record it. `references/stack.md` has the
+role table, what each role must provide, and how to choose.
+
 ## Rules
 
 - **One design system.** Screens use only its components and tokens. Lint
   bans raw hex colours. A missing component goes into the design system first.
-- **One contract.** Zod schemas for every endpoint: request, response, field
+- **One contract.** Runtime schemas for every endpoint: request, response, field
   errors, permission, and a one-line `backend` note saying how the server will
   compute it. The contract is the only code that knows URLs. Screens call a
   typed client built from it and switch on error `kind`, never on status codes.
+  One schema definition gives both the runtime check and the static type.
 - **Screens are written once**, in `features/`. They import only the design
   system, the contract and the app's ports. They never read env, call raw
   `fetch`, or import the mock layer. Every read goes through the query layer.
@@ -52,7 +62,7 @@ There is no `if (demo)` anywhere in a screen.
 |---|---|---|
 | 1. Explore | HTML designs to diverge, labs to converge. Only design system tokens are required. | One direction is chosen |
 | 2. Spec | Acceptance criteria, the scenarios that matter on each axis, the controls | The person agrees the list |
-| 3. Draft contract | Zod schemas with `backend` notes. Stays draft through step 5 | Every endpoint the screen needs exists |
+| 3. Draft contract | Schemas with `backend` notes. Stays draft through step 5 | Every endpoint the screen needs exists |
 | 4. Build | Screen in `features/` from design system parts, server-honest handlers | Fast check passes |
 | 5. Iterate live | Person and agent change the demo together. Fast check after each change; spec and `DECISIONS.md` updated with every behaviour change | The person says it is settled |
 | 6. Gate | Sign-off checklist below. Contract frozen, baselines saved | Every item passes |
@@ -100,16 +110,20 @@ Load the one that matches the question:
 
 | Question | Load |
 |---|---|
+| Which libraries to use; mapping the skill onto this repo's stack | `references/stack.md` |
 | Layers, the effects port, boundaries, anti-patterns, why one app | `references/architecture.md` |
 | Writing or changing the contract, typed client, error kinds, freezing | `references/contract.md` |
-| MSW setup, db, seeds, scenarios, clock, reset, sketch vs server-honest | `references/mocking.md` |
+| Network mock setup, db, seeds, scenarios, clock, reset, sketch vs server-honest | `references/mocking.md` |
 | Working live with the person on localhost, `DECISIONS.md`, labs to features | `references/live-iteration.md` |
 | Running the sign-off, freezing, reopening, baselines | `references/gate.md` |
 | What each check proves, wiring, reading failures | `references/checks.md` |
 | Moving a separate demo app plus product app to this, screen by screen | `references/adopt-existing.md` |
-| React, TanStack Router and Query, zod, MSW, Playwright, axe: versions and recipe | `references/stack-react.md` |
+| The worked React implementation: versions, recipe, gotchas | `references/stack-react.md` |
 
-Copyable starting files are in `templates/` (an "items" resource end to end:
+`templates/` is one worked implementation (React, TanStack Query and Router,
+zod, MSW, Playwright) of an "items" resource end to end:
 contract, typed client, effects port, demo bootstrap, scenarios, db and
-seeds, clock, query helper, toolbar, `DECISIONS.md`, checks, lint rules).
-`templates/README.md` maps each file to where it goes.
+seeds, clock, query helper, toolbar, `DECISIONS.md`, checks, lint rules.
+Copy it into a repo on that stack; on another stack, read it for what each
+file does and write the equivalent with the repo's libraries.
+`templates/README.md` maps each file.

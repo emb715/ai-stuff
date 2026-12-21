@@ -38,7 +38,7 @@ Not for: a bug fix on an existing screen; work with no UI; an app without a mock
 
 # Preconditions
 
-- `contract/`, `mocks/`, `checks/` and the boundary lint from `skills/sketch-to-ship/templates/` are in the app.
+- A contract, a mock layer, checks and boundary lint are in the app, built with the repo's own libraries (`skills/sketch-to-ship/references/stack.md` maps them; `templates/` is the React version).
 - `npm run demo` serves the demo.
 - The person can look at the demo during step 5.
 

@@ -1,7 +1,8 @@
 # Stack recipe: React
 
-Load when setting this up in a React app, or when a template API looks
-wrong for the installed version.
+Load when the repo is a React app (or `stack.md` picked the reference
+stack), or when a template API looks wrong for the installed version. This
+is one worked implementation of the roles in `stack.md`, not a requirement.
 
 ## Versions
 

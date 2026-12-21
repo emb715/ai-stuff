@@ -2,11 +2,11 @@ Take one product UI feature from idea to shipped, demo-first: explore, settle ev
 
 ## Trigger
 
-A new screen or UI feature in an app that already follows sketch-to-ship (one app, contract, mock layer, checks). For a project that doesn't yet, first run the skill's `references/adopt-existing.md` (two-app setup) or copy `templates/` (new app).
+A new screen or UI feature in an app that already follows sketch-to-ship (one app, contract, mock layer, checks). For a project that doesn't yet, first map the stack with the skill's `references/stack.md`, then run `references/adopt-existing.md` (two-app setup) or build the mock layer and checks with the repo's own libraries (copy `templates/` when the repo is on the reference stack).
 
 ## Preconditions
 
-- The app has `contract/`, `mocks/`, `checks/` and the boundary lint from the skill's templates.
+- The app has a contract, a mock layer, the checks and the boundary lint, built with the repo's own libraries (the skill's `templates/` on the reference stack). The library chosen for each role is recorded.
 - `npm run demo` serves the demo on localhost.
 - The person is available to look at the demo during step 5.
 

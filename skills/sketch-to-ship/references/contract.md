@@ -3,10 +3,14 @@
 Load when writing or changing an endpoint, the typed client, error handling,
 or the draft/frozen status.
 
-Files: `templates/src/contract/` (`http.ts` core, `permissions.ts`,
+Reference files: `templates/src/contract/` (`http.ts` core, `permissions.ts`,
 `items.ts`, `me.ts`, `index.ts` registry).
 
-## One source: zod
+> Library names below (zod, MSW, TanStack Query, Playwright, ESLint) are the
+> reference implementation's. Map each to the repo's own choice with
+> `stack.md`; the rules hold for any library that fills the role.
+
+## One schema source
 
 Each endpoint is one `endpoint({...})` call:
 
@@ -22,8 +26,9 @@ list: endpoint({
 }),
 ```
 
-- `params`, `query`, `body` and `response` are zod schemas. Types are
-  inferred from them (`z.infer`); nothing is written twice.
+- `params`, `query`, `body` and `response` are schemas from one schema
+  library (zod in the reference). Types are inferred from them; nothing is
+  written twice.
 - No codegen chain. An OpenAPI document can be exported from the schemas
   later if another team needs one; it is an output, never the source.
 - The 422 body shape is shared: `FieldErrors = { fieldErrors: Record<field, string[]> }`.

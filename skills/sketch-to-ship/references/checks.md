@@ -3,9 +3,11 @@
 Load when wiring the checks into a project, running them, or reading a
 failure.
 
-Files: `templates/checks/`. Playwright Test, plain ESM JavaScript with
-`// @ts-check`, no dependencies beyond `@playwright/test` and
+Reference files: `templates/checks/`. Playwright Test, plain ESM JavaScript
+with `// @ts-check`, no dependencies beyond `@playwright/test` and
 `@axe-core/playwright`. Everything project-specific is in `config.mjs`.
+The scripts drive a browser through URLs only, so they work against any web
+framework; with another runner (Cypress, WebdriverIO), port the same rules.
 
 ## Two speeds
 

@@ -138,7 +138,7 @@ Diagrams how a code change impacts the system and its primitives. Four diagram t
 
 ### [sketch-to-ship](skills/sketch-to-ship/) — `draft`
 
-Builds product UI demo-first in one app: the demo and the product share every screen and differ only in where `/api` answers come from (MSW) plus a small effects port. Covers the layered architecture with lint boundaries, a zod contract with backend notes, sketch vs server-honest mocks, three scenario axes (data, network, persona), the sign-off gate, and Playwright checks for layout, clicks, a11y, flows, contract and visuals. React templates included. Use for a new screen you want settled before the backend, or to retire a drifting separate demo app.
+Builds product UI demo-first in one app: the demo and the product share every screen and differ only in where `/api` answers come from (a network-level mock) plus a small effects port. It prescribes roles, not libraries: the agent maps each role to the repo's own stack. Covers the layered architecture with lint boundaries, a schema contract with backend notes, sketch vs server-honest mocks, three scenario axes (data, network, persona), the sign-off gate, and browser checks for layout, clicks, a11y, flows, contract and visuals. React reference templates included. Use for a new screen you want settled before the backend, or to retire a drifting separate demo app.
 
 ---
 

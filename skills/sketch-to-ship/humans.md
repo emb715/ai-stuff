@@ -6,6 +6,8 @@ Written from a detailed brief by the owner, which distilled what a real product 
 
 ## Design decisions
 
+- **Roles, not libraries** (owner feedback on the first draft, 2026-12-21). The skill names what each piece must provide (`references/stack.md`) and the agent maps it to the repo's stack; zod, MSW, TanStack and Playwright are the reference implementation only. Pinned versions live in `stack-react.md` for that implementation.
+
 - **One app mocked at the network** over two apps or shared screens with injected adapters. Reasoning is in `references/architecture.md`; the short form is that the drift class disappears when there is nothing to drift from, and the only adapter left is the effects port.
 - **Zod as the single contract source, no codegen.** One language, inferred types, runtime validation on both sides of the wire (client validates responses, mock handlers validate their own output). OpenAPI is an optional export.
 - **Six error kinds as briefed; schema mismatches are not a seventh.** A response that breaks its schema is a bug, not a designed state, so it is a separate `ContractError` whose console message (`contract-violation`) the checks look for. `invalid` is the 422 / field-error kind, and client-side body validation produces the same kind and shape so forms have one error path. `rejected` covers everything else non-2xx.
