@@ -2,7 +2,7 @@
 title: "Vetting Rubric"
 status: vetted
 confidence: high
-last_tested: 2026-06-23
+last_tested: 2026-12-21
 scope: personal
 tooling:
   - "repo-process/v1"
@@ -14,7 +14,7 @@ owner: "@emb715"
 
 # Vetting Rubric
 
-Use this rubric to decide whether an artifact can be promoted to `vetted/`.
+Use this rubric to decide whether an artifact can be promoted to `status: vetted` (a frontmatter status, not a folder).
 
 ## Context / Problem
 
