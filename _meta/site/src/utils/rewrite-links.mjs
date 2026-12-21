@@ -74,7 +74,7 @@ export function siteRouteFor(repoPath) {
   if (more.length || !isDir(`${name}/${id}`) || !isFile(`${name}/${id}/README.md`)) return null;
   if (!file || file === 'README.md') return `${name}/${id}`;
   if (file === config.consumable && isFile(repoPath)) return `${name}/${id}/${file.slice(0, -3)}`;
-  if (file === 'explainer.html' && isFile(repoPath)) return `${name}/${id}/explainer.html`;
+  if (file === 'explainer.html' && isFile(repoPath)) return `${name}/${id}/explainer/`;
   return null;
 }
 

@@ -94,7 +94,8 @@ An artifact folder may hold one `explainer.html`: a single, self-contained HTML 
 - No PR numbers, branch names or session links: it must stay true after merge.
 - The consumable file does not mention it (same rule as `humans.md`). Link it from `README.md`.
 - One explainer can cover related artifacts (a skill and the playbook that runs it). Keep it in one folder and link it from the other's README.
-- The site serves it at `<collection>/<artifact>/explainer.html`, links it from the artifact page and lists it under `/explainers`.
+- Use the site palette (the colour variables and system font in `_meta/site/public/styles.css`, light and dark) so it reads as part of the site.
+- The site shows it inside its own layout at `<collection>/<artifact>/explainer/` (site header, a back link and a close button to the artifact page), links it from the artifact page and lists it under `/explainers`. The raw file is served at `explainer/source.html`.
 
 ### External Artifact Variant
 

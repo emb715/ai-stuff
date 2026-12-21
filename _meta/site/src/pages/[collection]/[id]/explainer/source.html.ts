@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { listExplainers, readExplainer } from '../../../utils/explainers.mjs';
+import { listExplainers, readExplainer } from '../../../../utils/explainers.mjs';
 
 // Serves an artifact's explainer.html verbatim. It is a standalone page,
 // so it does not use the site layout.
