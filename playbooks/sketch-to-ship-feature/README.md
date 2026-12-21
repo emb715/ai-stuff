@@ -64,5 +64,6 @@ No documented run of this playbook yet. Its commands and checks were exercised o
 # Related artifacts
 
 - [`skills/sketch-to-ship/`](../../skills/sketch-to-ship/): the skill this playbook runs.
+- [`skills/sketch-to-ship/explainer.html`](../../skills/sketch-to-ship/explainer.html): a visual walk-through of the skill and this playbook together.
 - [`playbooks/quick-spec/`](../quick-spec/): when a feature needs a full implementation spec rather than acceptance criteria and a demo.
 - [`playbooks/adversarial-code-review/`](../adversarial-code-review/): review the step-9 PR.

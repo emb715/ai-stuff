@@ -44,7 +44,7 @@ Teams that want to see a feature before building its backend usually keep a sepa
 
 # Procedure / Skill
 
-Use [`SKILL.md`](SKILL.md): rules, the nine-step lifecycle, the gate checklist, the two check speeds, done criteria, and a table routing each question to one reference in [`references/`](references/). [`templates/`](templates/) holds copyable files for an "items" resource end to end, mapped in [`templates/README.md`](templates/README.md). The step-by-step procedure for one feature, with commands and checklists, is the [`sketch-to-ship-feature`](../../playbooks/sketch-to-ship-feature/) playbook.
+Use [`SKILL.md`](SKILL.md): rules, the nine-step lifecycle, the gate checklist, the two check speeds, done criteria, and a table routing each question to one reference in [`references/`](references/). [`templates/`](templates/) holds copyable files for an "items" resource end to end, mapped in [`templates/README.md`](templates/README.md). The step-by-step procedure for one feature, with commands and checklists, is the [`sketch-to-ship-feature`](../../playbooks/sketch-to-ship-feature/) playbook. [`explainer.html`](explainer.html) is a visual walk-through of the skill and the playbook together, for a person meeting them for the first time.
 
 # Evidence / Results
 
