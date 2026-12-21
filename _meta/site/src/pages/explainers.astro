@@ -16,7 +16,7 @@ const explainers = listExplainers();
       <ul>
         {explainers.map((e) => (
           <li>
-            <a href={`${base}${e.collection}/${e.id}/explainer.html`}>{e.title}</a>
+            <a href={`${base}${e.collection}/${e.id}/explainer/`}>{e.title}</a>
             {' '}(<a href={`${base}${e.collection}/${e.id}`}>{e.collection}/{e.id}</a>)
           </li>
         ))}

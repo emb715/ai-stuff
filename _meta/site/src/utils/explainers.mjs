@@ -1,7 +1,8 @@
 // Explainers are optional, self-contained HTML pages that live next to an
 // artifact's README (`<collection>/<artifact>/explainer.html`). The site
-// serves each one verbatim at `<base><collection>/<artifact>/explainer.html`
-// and links it from the artifact page.
+// serves each one verbatim at `<base><collection>/<artifact>/explainer/source.html`,
+// shows it inside the site layout at `<base><collection>/<artifact>/explainer/`
+// and links that page from the artifact page.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 

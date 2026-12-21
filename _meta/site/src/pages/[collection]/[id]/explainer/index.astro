@@ -1,0 +1,65 @@
+---
+import Base from '../../../../layouts/Base.astro';
+import { getEntry } from 'astro:content';
+import { listExplainers } from '../../../../utils/explainers.mjs';
+
+// Shows an artifact's explainer.html inside the site layout. The explainer
+// runs in a same-origin iframe so its styles and scripts stay isolated; the
+// frame grows to fit its content, so the page scrolls as one.
+export function getStaticPaths() {
+  return listExplainers().map(({ collection, id, title }) => ({
+    params: { collection, id },
+    props: { title },
+  }));
+}
+
+const rawBase = import.meta.env.BASE_URL;
+const base = rawBase.endsWith('/') ? rawBase : `${rawBase}/`;
+const { collection, id } = Astro.params;
+const { title } = Astro.props;
+const entry = await getEntry(collection as any, id!);
+const artifactTitle = entry?.data.title ?? id;
+const artifactUrl = `${base}${collection}/${id}`;
+const rawUrl = `${artifactUrl}/explainer/source.html`;
+---
+<Base title={`${title} — ai-stuff`} description={`Explainer for ${artifactTitle}`}>
+  <div class="explainer-bar">
+    <a href={artifactUrl} class="explainer-back">&larr; {artifactTitle}</a>
+    <span class="explainer-actions">
+      <a href={rawUrl} target="_blank" rel="noopener">Open on its own &#8599;</a>
+      <a href={artifactUrl} class="explainer-close" aria-label={`Close explainer, back to ${artifactTitle}`}>&times;</a>
+    </span>
+  </div>
+  <iframe id="explainer-frame" class="explainer-frame" src={rawUrl} title={title} loading="eager"></iframe>
+  <script is:inline>
+    (() => {
+      const frame = document.getElementById('explainer-frame');
+      const fit = () => {
+        const doc = frame.contentDocument;
+        if (doc && doc.documentElement) frame.style.height = doc.documentElement.scrollHeight + 'px';
+      };
+      frame.addEventListener('load', () => {
+        const doc = frame.contentDocument;
+        if (!doc) return;
+        fit();
+        new ResizeObserver(fit).observe(doc.body);
+        // In-page links (#section) scroll this page to the target, below the sticky header.
+        doc.addEventListener('click', (e) => {
+          const a = e.target.closest && e.target.closest('a[href^="#"]');
+          if (!a) return;
+          const target = doc.getElementById(a.getAttribute('href').slice(1));
+          if (!target) return;
+          e.preventDefault();
+          const header = document.querySelector('header');
+          const top = frame.getBoundingClientRect().top + target.getBoundingClientRect().top + window.scrollY - (header ? header.offsetHeight : 0) - 8;
+          window.scrollTo({ top, behavior: 'smooth' });
+        });
+        // Links that leave the explainer open in the main window, not inside the frame.
+        for (const a of doc.querySelectorAll('a[href]:not([href^="#"])')) {
+          if (!a.target) a.target = '_top';
+        }
+      });
+      addEventListener('resize', fit);
+    })();
+  </script>
+</Base>
