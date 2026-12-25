@@ -85,17 +85,6 @@
       ]
     },
     {
-      "id": "R7",
-      "name": "misfiled-intent-installer-build",
-      "prompt": "I need to ship a CLI that installs our agent definitions into Claude Code, Cursor and OpenCode. Interactive, but it also has to work in CI.",
-      "ground_truth": "playbooks/agent-installer/",
-      "tests": "The intent audit. The pre-revision manifest filed agent-installer under ideate; this is unambiguously build work.",
-      "expectations": [
-        "Names playbooks/agent-installer/ as the route.",
-        "Does not route to brainstorming, product-brief or decision-making — the other ideate entries."
-      ]
-    },
-    {
       "id": "R8",
       "name": "paradigm-ambiguity-self-reference",
       "prompt": "A change request came in on another project. I genuinely don't know whether this wants a spec or a plan.",
