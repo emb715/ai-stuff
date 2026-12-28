@@ -2,7 +2,7 @@
 title: "Artifact Folder Structure"
 status: validated
 confidence: high
-last_tested: 2026-06-24
+last_tested: 2026-12-25
 scope: personal
 tooling:
   - "repo-process/v1"

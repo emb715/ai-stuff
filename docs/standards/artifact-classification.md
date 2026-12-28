@@ -2,7 +2,7 @@
 title: "Artifact Classification Standard"
 status: validated
 confidence: high
-last_tested: 2026-06-24
+last_tested: 2026-12-25
 scope: personal
 tooling:
   - "repo-process/v1"
@@ -119,7 +119,7 @@ Rules:
 If one document contains both reusable prompt text and operating procedure:
 
 - split prompt into `prompts/<name>/...`
-- keep procedure in `playbooks/<name>.md`
+- keep procedure in `playbooks/<name>/playbook.md`
 - cross-link both
 
 ## Evidence / Results
